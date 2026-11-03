@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Like Saint Thomas - 4 - Bit Di Vita</title>
+    <meta name="description" content="In the previous installments, we did pretty much everything possible to avoid encrypting a message. We turned it into a polynomial, scaled it, multiplied it, rescaled it, and even built a modulus chain around it. The message has practically become one of the stars of Euphoria (and who would not …">
+    <meta property="og:site_name" content="Bit Di Vita">
+    <meta property="og:title" content="Like Saint Thomas - 4 - Bit Di Vita">
+    <meta property="og:description" content="In the previous installments, we did pretty much everything possible to avoid encrypting a message. We turned it into a polynomial, scaled it, multiplied it, rescaled it, and even built a modulus chain around it. The message has practically become one of the stars of Euphoria (and who would not …">
+    <meta property="og:image" content="https://www.lucadivita.it/images/logo/logo_esteso.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.lucadivita.it/images/logo/logo_esteso.png">
+    <link rel="canonical" href="/en/crittografia-sicurezza/like-saint-thomas-4/">
+    <link rel="alternate" hreflang="it" href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-4/">
+    <link rel="alternate" hreflang="en" href="https://www.lucadivita.it/en/crittografia-sicurezza/like-saint-thomas-4/">
+    <link rel="alternate" hreflang="x-default" href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-4/">
+    <link rel="stylesheet" href="/theme/vendor/pico/pico.min.css">
+    <link rel="stylesheet" href="https://www.lucadivita.it/theme/site.css">
+    <link rel="stylesheet" href="https://www.lucadivita.it/theme/vendor/katex/katex.min.css">
+    <script defer src="https://www.lucadivita.it/theme/vendor/katex/katex.min.js"></script>
+    <script defer src="https://www.lucadivita.it/theme/vendor/katex/contrib/auto-render.min.js"></script>
+    <script defer src="https://www.lucadivita.it/theme/katex-init.js"></script>
+    <script defer src="/theme/vendor/umami/script.js" data-website-id="47e58b32-f06a-4bdf-92ac-69fafdb4e5a3"></script>
+</head>
+<body data-katex-enabled="true">
+<header class="site-header">
+    <nav aria-label="Primary navigation" class="site-nav">
+        <div class="site-nav-inner container">
+            <div>
+                <strong>
+                    <a class="site-brand" href="/en/">
+                        <img class="site-logo" src="https://www.lucadivita.it/images/logo/logo.webp" alt="Bit Di Vita logo" width="128" height="128" loading="eager" decoding="async">
+                        <span>Bit Di Vita</span>
+                    </a>
+                </strong>
+            </div>
+            <div class="site-nav-right">
+                <div class="site-nav-panel site-nav-panel-desktop">
+                    <ul class="site-nav-menu">
+        <li><a href="/en/" >Home</a></li>
+        <li><a href="/en/archives.html" >Archives</a></li>
+        <li><a href="/en/pages/info/" >Explore</a></li>
+        <li><a href="/en/pages/cv/" >CV</a></li>
+    </ul>
+    <ul class="site-nav-lang">
+        <li>
+            <a class="site-nav-search" href="/en/search.html" aria-label="Search">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+                </svg>
+                <span class="sr-only">Search</span>
+            </a>
+        </li>
+        <li>
+            <a href="/crittografia-sicurezza/like-saint-thomas-4/" hreflang="it" title="Italian" >
+                <img class="lang-flag" src="https://www.lucadivita.it/images/flags/it.webp" alt="Italian" width="318" height="212" decoding="async">
+                <span class="sr-only">Italian</span>
+            </a>
+        </li>
+        <li>
+            <a href="/en/crittografia-sicurezza/like-saint-thomas-4/" hreflang="en" title="English" aria-current="page">
+                <img class="lang-flag" src="https://www.lucadivita.it/images/flags/en.webp" alt="English" width="318" height="212" decoding="async">
+                <span class="sr-only">English</span>
+            </a>
+        </li>
+    </ul>
+
+                </div>
+                <button type="button" class="site-nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="site-nav-backdrop" hidden></div>
+<div class="site-nav-panel site-nav-panel-drawer">
+    <ul class="site-nav-menu">
+        <li><a href="/en/" >Home</a></li>
+        <li><a href="/en/archives.html" >Archives</a></li>
+        <li><a href="/en/pages/info/" >Explore</a></li>
+        <li><a href="/en/pages/cv/" >CV</a></li>
+    </ul>
+    <ul class="site-nav-lang">
+        <li>
+            <a class="site-nav-search" href="/en/search.html" aria-label="Search">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+                </svg>
+                <span class="sr-only">Search</span>
+            </a>
+        </li>
+        <li>
+            <a href="/crittografia-sicurezza/like-saint-thomas-4/" hreflang="it" title="Italian" >
+                <img class="lang-flag" src="https://www.lucadivita.it/images/flags/it.webp" alt="Italian" width="318" height="212" decoding="async">
+                <span class="sr-only">Italian</span>
+            </a>
+        </li>
+        <li>
+            <a href="/en/crittografia-sicurezza/like-saint-thomas-4/" hreflang="en" title="English" aria-current="page">
+                <img class="lang-flag" src="https://www.lucadivita.it/images/flags/en.webp" alt="English" width="318" height="212" decoding="async">
+                <span class="sr-only">English</span>
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+<main id="content" class="container">
+<article>
+    <header>
+        <h1>Like Saint Thomas - 4</h1>
+        <p>
+            <small class="archive-category">
+                <a href="/en/category/crittografia-sicurezza.html">Encryption & Security</a>
+            </small>
+            <small class="archive-meta">
+                <time datetime="2026-11-01T00:00:00+01:00">November 01, 2026</time>
+            </small>
+            <small class="archive-meta article-level-meta">
+                <span class="level-badge level--intermediate">Level: Intermediate</span>
+            </small>
+        </p>
+    </header>
+
+    <aside class="toc" aria-label="Table of contents">
+        <h2>Contents</h2>
+                <div class="toc">
+<ul>
+<li><a href="#and-then-came-the-day">And Then Came the Day</a><ul>
+<li><a href="#mate-saint-peter">Mate, Saint Peter</a></li>
+<li><a href="#a-little-noise-a-day-keeps-the-saints-away">A Little Noise a Day Keeps the Saints Away</a></li>
+</ul>
+</li>
+<li><a href="#opening-and-closing-paradise">Opening and Closing Paradise</a><ul>
+<li><a href="#a-stairway-to-heaven">A Stairway to Heaven</a><ul>
+<li><a href="#encryption">Encryption</a></li>
+<li><a href="#decryption">Decryption</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#conclusions">Conclusions</a></li>
+<li><a href="#related-posts">Related Posts</a></li><li><a href="#references">References</a></li></ul>
+</div>
+    </aside>
+
+    <div class="article-sections">
+        <section>
+            <div class="article-body">
+                
+<p>In the <a href="/en/crittografia-sicurezza/like-saint-thomas-3/">previous installments</a>, we did pretty much everything possible to avoid <strong>encrypting</strong> a message.
+We turned it into a polynomial, scaled it, multiplied it, rescaled it, and even built a modulus chain around it.
+The message has practically become one of the stars of Euphoria (and who would not want that, given that Sydney Sweeney is in it?).</p>
+<p>Okay, I got sidetracked (and how could I not, given that we are talking about Sydney Sweeney), but let us get back to it.
+We need to encrypt this message, otherwise all this faffing about was for nothing.
+And that is exactly what we will look at in this article.</p>
+<h3 id="and-then-came-the-day">And Then Came the Day<a class="headerlink" href="#and-then-came-the-day" title="Permanent link"> </a></h3>
+<p>Up to this point, we have worked with the <strong>plaintext</strong>, namely the message already transformed into the mathematical representation used by CKKS.
+We have seen how to scale it, all that stuff. All good, but also all too much in the clear. Now we need to hide the message. We need the
+<strong>ciphertext</strong>, namely the encrypted message. We are missing this step:</p>
+<div class="arithmatex">\[
+plaintext \longrightarrow ciphertext
+\]</div>
+<p>And to make this leap, we need something that, up to now, we have avoided introducing: a <strong>key</strong> (and I am not talking about the Caparezza song).</p>
+<h4 id="mate-saint-peter">Mate, Saint Peter<a class="headerlink" href="#mate-saint-peter" title="Permanent link"> </a></h4>
+<p>Saint Peter is the keeper of the keys to paradise, he will not make too much of a fuss if we ask him for one to encrypt our message.
+In <a href="/en/crittografia-sicurezza/like-saint-thomas-2/">part 2</a>, we saw that our messages are actually polynomials,
+and so to encrypt them we need a key that is a <strong>polynomial</strong>. Actually, we need two keys:</p>
+<ul>
+<li>a <strong>secret key</strong>, which we will call <span class="arithmatex">\(sk\)</span></li>
+<li>a <strong>public key</strong>, which we will call <span class="arithmatex">\(pk\)</span></li>
+</ul>
+<p>The first, as the name suggests, must remain <strong>secret</strong>. The second, on the other hand, can be <strong>distributed</strong> freely and will be used to
+encrypt messages (I will not stop to explain asymmetric cryptography, but you can read <a href="https://en.wikipedia.org/wiki/Public-key_cryptography">here</a> if needed).
+Let us start with <span class="arithmatex">\(sk\)</span>. In CKKS, the secret key is represented by the polynomial</p>
+<p><a id="chiave-privata"></a></p>
+<div class="arithmatex">\[
+sk = s(x)
+\]</div>
+<p class="formula-caption">Formula 1. Secret Key</p>
+<p>belonging to the same <strong>ring</strong> in which we are working. Its coefficients are chosen to be small, typically taken from a
+<strong>set</strong>, such as <span class="arithmatex">\(\{ -1, \; 0, \; 1 \}\)</span>. For our purposes, we are not too concerned with how it is generated; it is enough to know that <span class="arithmatex">\(s(x)\)</span> is
+our secret, so avoid pushing it. Let us write some code:</p>
+<p><a id="snippet1"></a></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">SecretKey</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">polynomial</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial</span> <span class="o">=</span> <span class="n">polynomial</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">polynomial</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 1. Secret Key</p>
+<p>At this point, we need to construct <span class="arithmatex">\(pk\)</span>. To do so, we choose another polynomial <span class="arithmatex">\(a(x)\)</span> <strong>at random</strong> and also introduce a small
+<strong>error</strong> polynomial <span class="arithmatex">\(e(x)\)</span>. We then define:</p>
+<div class="arithmatex">\[
+b(x) = -a(x) \cdot s(x) + e(x) \pmod q
+\]</div>
+<p>and construct the <strong>public key</strong> as the pair:</p>
+<p><a id="chiave-pubblica"></a></p>
+<div class="arithmatex">\[
+pk = \left(b(x), \; a(x)\right)
+\]</div>
+<p class="formula-caption">Formula 2. Public Key</p>
+<p>The polynomials <span class="arithmatex">\(a(x)\)</span> and <span class="arithmatex">\(b(x)\)</span> can therefore be <strong>published</strong> without issue, while <span class="arithmatex">\(s(x)\)</span> remains secret.
+To be clear, <span class="arithmatex">\(e(x)\)</span> may seem to have appeared out of nowhere, but it is actually there to make the relation between <span class="arithmatex">\(a(x)\)</span>, <span class="arithmatex">\(b(x)\)</span>, and <span class="arithmatex">\(s(x)\)</span> <strong>not perfectly exact</strong>.
+And, strange as it may seem, it is precisely this <strong>imprecision</strong> that makes things interesting because it contributes to the <strong>security</strong> of the scheme.
+Let us add code here too:</p>
+<p><a id="snippet2"></a></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">PublicKey</span><span class="p">:</span>
+
+    <span class="o">...</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span> <span class="nf">generate</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">polynomial_ring</span><span class="p">:</span> <span class="n">PolynomialRing</span><span class="p">,</span> <span class="n">secret_key</span><span class="p">:</span> <span class="n">SecretKey</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">e</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">"PublicKey"</span><span class="p">:</span>
+        <span class="n">a_times_s</span> <span class="o">=</span> <span class="n">polynomial_ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">secret_key</span><span class="o">.</span><span class="n">polynomial</span><span class="p">)</span>
+        <span class="n">minus_a_times_s</span> <span class="o">=</span> <span class="n">polynomial_ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="o">-</span><span class="n">coefficient</span> <span class="k">for</span> <span class="n">coefficient</span> <span class="ow">in</span> <span class="n">a_times_s</span><span class="p">])</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">minus_a_times_s</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">e</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a</span><span class="p">)</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 2. Public Key</p>
+<p>I took it for granted, but it is always best to clarify. The polynomials <span class="arithmatex">\(a(x)\)</span>, <span class="arithmatex">\(b(x)\)</span>, <span class="arithmatex">\(s(x)\)</span>, and <span class="arithmatex">\(e(x)\)</span> all belong to the same ring <span class="arithmatex">\(R_q\)</span>.
+For a refresher, you can read <a href="/en/crittografia-sicurezza/like-saint-thomas-2/#dove-essi-vivono">here</a>.</p>
+<h4 id="a-little-noise-a-day-keeps-the-saints-away">A Little Noise a Day Keeps the Saints Away<a class="headerlink" href="#a-little-noise-a-day-keeps-the-saints-away" title="Permanent link"> </a></h4>
+<p>We have just slipped an error polynomial <span class="arithmatex">\(e(x)\)</span> into our public key and, understandably, the first question might be:
+why the hell would we voluntarily <strong>mess up</strong> the calculations? The reason is that without <span class="arithmatex">\(e(x)\)</span> we would have:</p>
+<div class="arithmatex">\[
+b(x) = -a(x) \cdot s(x) \pmod q
+\]</div>
+<p>and therefore an exact algebraic relation between two public pieces of information, <span class="arithmatex">\(a(x)\)</span> and <span class="arithmatex">\(b(x)\)</span>, and our secret key <span class="arithmatex">\(s(x)\)</span>.
+If <span class="arithmatex">\(a(x)\)</span> is invertible in the ring, we can directly derive <span class="arithmatex">\(s(x) = -a(x)^{-1} \, b(x)\)</span> from this. And that is not good. By adding a small error instead:</p>
+<div class="arithmatex">\[
+b(x) = -a(x) \cdot s(x) + e(x) \pmod q
+\]</div>
+<p>the relation is no longer <strong>perfect</strong>. Indeed, if we rearrange the terms, we obtain:</p>
+<div class="arithmatex">\[
+b(x) + a(x) \cdot s(x) = e(x) \pmod q
+\]</div>
+<p>Those who know <span class="arithmatex">\(s(x)\)</span> can easily <strong>verify</strong> this relation. Those who see only <span class="arithmatex">\(a(x)\)</span> and <span class="arithmatex">\(b(x)\)</span> know that there is a
+small error somewhere, but they know neither <span class="arithmatex">\(s(x)\)</span> nor <span class="arithmatex">\(e(x)\)</span> (if you do not remember, I anticipated this in <a href="/en/crittografia-sicurezza/like-saint-thomas-1/#rumore-rumore-ovunque">part 1</a>),
+and therefore will not, hopefully, be able to <strong>solve</strong> the equation to find <span class="arithmatex">\(s(x)\)</span>.</p>
+<p>And that is exactly the point.</p>
+<p>The problem of deriving <span class="arithmatex">\(s(x)\)</span> from relations in which a small error has been added is the basis of <strong>Ring Learning With Errors</strong>,
+or <a href="https://en.wikipedia.org/wiki/Ring_learning_with_errors">RLWE</a>. When we say that RLWE is hard, we mean that, given the public values <span class="arithmatex">\(a(x)\)</span> and <span class="arithmatex">\(b(x)\)</span>, deriving the secret key <span class="arithmatex">\(s(x)\)</span>
+must be <strong>computationally infeasible</strong> when parameters and distributions are chosen correctly.
+It does not mean that it is mathematically impossible, but that we do not know of an efficient method to do it in a reasonable amount of time.
+Security therefore does not come merely from the presence of noise. The error term is necessary to construct the RLWE structure,
+but it is not enough on its own: the ring dimension, modulus <span class="arithmatex">\(q\)</span>, and the distributions used to generate keys and errors also come into play.</p>
+<p>A small clarification, so as not to mix things up: what we introduced here is <strong>cryptographic noise</strong>, added intentionally
+to obtain the structure on which RLWE is based. It differs from the <strong>numerical errors</strong> due to approximations and rounding that we saw
+in <a href="/en/crittografia-sicurezza/like-saint-thomas-3/">part 3</a>.</p>
+<h3 id="opening-and-closing-paradise">Opening and Closing Paradise<a class="headerlink" href="#opening-and-closing-paradise" title="Permanent link"> </a></h3>
+<p>We now have (almost) everything we need: a plaintext <span class="arithmatex">\(m(x)\)</span>, a public key <span class="arithmatex">\(pk = (b(x), a(x))\)</span>, and a secret key <span class="arithmatex">\(sk = s(x)\)</span>.
+Let us introduce the final ingredients.</p>
+<ul>
+<li>The first is a polynomial <span class="arithmatex">\(u(x)\)</span> with coefficients chosen at random, as seen previously, from a set. Its purpose is to <strong>add randomness</strong>
+  to encryption. This gives us two different ciphertexts even if we encrypt the same plaintext twice with the same public key.
+  This component changes with every encryption operation.</li>
+<li>The second consists of two error polynomials, <span class="arithmatex">\(e_0(x)\)</span> and <span class="arithmatex">\(e_1(x)\)</span>. These too are sampled from small-coefficient distributions,
+  consistent with the scheme parameters, so that the overall noise remains <strong>under control</strong>. This time, they serve to mess up the relation
+  between the ciphertext and <span class="arithmatex">\(pk\)</span>. Why exactly two? Because in CKKS, the ciphertext consists of <strong>two polynomials</strong>, <span class="arithmatex">\(c_0(x)\)</span> and <span class="arithmatex">\(c_1(x)\)</span>, and
+  so we introduce one error term for each of the two components. The <span class="arithmatex">\(e_i\)</span> also change with every encryption operation.</li>
+</ul>
+<p>We can finally encrypt our message, and we do so using these relations:</p>
+<p><a id="componenti-cipher"></a></p>
+<div class="arithmatex">\[
+\begin{aligned}
+c_0(x) &amp;= b(x) \cdot u(x) + e_0(x) + m(x) \pmod q \\[6pt]
+c_1(x) &amp;= a(x) \cdot u(x) + e_1(x) \pmod q
+\end{aligned}
+\]</div>
+<p class="formula-caption">Formula 3. Encryption Operation</p>
+<p>and so our ciphertext will be:</p>
+<p><a id="cipher"></a></p>
+<div class="arithmatex">\[
+ct = \left(c_0(x), c_1(x)\right)
+\]</div>
+<p class="formula-caption">Formula 4. Ciphertext</p>
+<p>As usual:</p>
+<p><a id="snippet3"></a></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">Ciphertext</span><span class="p">:</span>
+
+    <span class="o">...</span>
+
+<span class="k">class</span> <span class="nc">Encryptor</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">polynomial_ring</span><span class="p">:</span> <span class="n">PolynomialRing</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span> <span class="o">=</span> <span class="n">polynomial_ring</span>
+
+    <span class="k">def</span> <span class="nf">encrypt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plaintext</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">public_key</span><span class="p">:</span> <span class="n">PublicKey</span><span class="p">,</span> <span class="n">u</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">e0</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">e1</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Ciphertext</span><span class="p">:</span>
+        <span class="n">b_times_u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">public_key</span><span class="o">.</span><span class="n">b</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">c0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">b_times_u</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">e0</span><span class="p">)</span>
+        <span class="n">c0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">c0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">plaintext</span><span class="p">)</span>
+
+        <span class="n">a_times_u</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">public_key</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">c1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">a_times_u</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">e1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Ciphertext</span><span class="p">(</span><span class="n">c0</span><span class="o">=</span><span class="n">c0</span><span class="p">,</span> <span class="n">c1</span><span class="o">=</span><span class="n">c1</span><span class="p">)</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 3. Encryption</p>
+<p>Apocatastasis! Want to go back? We <strong>decrypt</strong> like this:</p>
+<p><a id="componenti-plain"></a></p>
+<div class="arithmatex">\[
+\begin{aligned}
+\bar{m}(x) &amp;= c_0(x) + c_1(x) \cdot s(x) \\[6pt]
+\bar{m}(x) &amp;= b(x) \cdot u(x) + e_0(x) + m(x) + a(x) \cdot u(x) \cdot s(x) + e_1(x) \cdot s(x) \\[6pt]
+\bar{m}(x) &amp;= [-a(x) \cdot s(x) + e(x)] \cdot u(x) + e_0(x) + m(x) + a(x) \cdot u(x) \cdot s(x) + e_1(x) \cdot s(x) \\[6pt]
+\bar{m}(x) &amp;= m(x) + e(x) \cdot u(x) + e_0(x) + e_1(x) \cdot s(x) \\[6pt]
+\bar{m}(x) &amp;= m(x) + \eta(x)
+\end{aligned}
+\]</div>
+<p class="formula-caption">Formula 5. Decryption Operation</p>
+<p>Where <span class="arithmatex">\(\eta(x)\)</span> is the <strong>noise component</strong>. It may seem like nothing adds up because we did not obtain exactly <span class="arithmatex">\(m(x)\)</span>, but that is actually exactly what
+we expect from CKKS. Indeed, if <span class="arithmatex">\(\eta(x)\)</span> remains sufficiently small with respect to the scale used to encode the message,
+we can decode <span class="arithmatex">\(m(x) + \eta(x)\)</span> and obtain a value <strong>very close</strong> to the original one. Over four articles, it is easy to lose the thread, but let us remember
+that homomorphic encryption was born not to encrypt text, but to perform <strong>computations</strong> on encrypted values, and unless you need
+angstrom-scale accuracy, you can afford an error (a sufficiently small one).</p>
+<p>To conclude:</p>
+<p><a id="snippet4"></a></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">Decryptor</span><span class="p">:</span>
+
+    <span class="o">...</span>
+
+    <span class="k">def</span> <span class="nf">decrypt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">,</span> <span class="n">secret_key</span><span class="p">:</span> <span class="n">SecretKey</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+        <span class="n">c1_times_s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">secret_key</span><span class="o">.</span><span class="n">polynomial</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">c0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">c1_times_s</span><span class="p">)</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 4. Decryption</p>
+<p>But there are too many formulas and letters for my taste, so let us work through an example with numbers, because yes!</p>
+<h4 id="a-stairway-to-heaven">A Stairway to Heaven<a class="headerlink" href="#a-stairway-to-heaven" title="Permanent link"> </a></h4>
+<p>Too many letters all at once are bad for you. Besides, if you wanted to fight with letters, you would be at the newsstand getting a crossword magazine,
+and certainly not reading this article. So let us look at the same thing with a numerical example.
+Obviously, we will use <strong>tiny</strong> parameters that are completely <strong>unsuitable</strong> for a real cryptographic system, but they are more than enough
+to see how the calculations work.</p>
+<p>Let us choose our ring:</p>
+<div class="arithmatex">\[
+R_q = \mathbb{Z}_{10\,007}[x]/(x^2+1)
+\]</div>
+<p>and a scale:</p>
+<div class="arithmatex">\[
+\Delta = 1\,000
+\]</div>
+<p>Suppose we want to encrypt the value:</p>
+<div class="arithmatex">\[
+v = 2.0
+\]</div>
+<p>Applying the scale gives us our plaintext:</p>
+<div class="arithmatex">\[
+m(x)=2\,000
+\]</div>
+<h5 id="encryption">Encryption<a class="headerlink" href="#encryption" title="Permanent link"> </a></h5>
+<p>Let us choose as our secret key:</p>
+<div class="arithmatex">\[
+s(x)=1+x
+\]</div>
+<p>We then take:</p>
+<div class="arithmatex">\[
+a(x)=5+2x
+\]</div>
+<p>and a small error:</p>
+<div class="arithmatex">\[
+e(x)=1
+\]</div>
+<p>We can therefore construct <span class="arithmatex">\(b(x)\)</span>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+b(x) &amp;= -a(x) \cdot s(x) + e(x) \\[6pt]
+     &amp;= -[(5+2x) \cdot (1+x)] + 1 \\[6pt]
+     &amp;= -[5+7x+2x^2] + 1 \\[6pt]
+     &amp;= -[3+7x] + 1 \\[6pt]
+     &amp;= -2-7x
+\end{aligned}
+\]</div>
+<p>where we used:</p>
+<div class="arithmatex">\[
+x^2=-1
+\]</div>
+<p>The public key will therefore be:</p>
+<div class="arithmatex">\[
+pk = \left(b(x),a(x)\right)
+   = \left(-2-7x,\;5+2x\right)
+\]</div>
+<p>For this encryption, and I stress <strong>this encryption</strong>, we choose:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+u(x) &amp;= 1-x \\[6pt]
+e_0(x) &amp;= -1 \\[6pt]
+e_1(x) &amp;= 1
+\end{aligned}
+\]</div>
+<p>We can now calculate the two components of <span class="arithmatex">\(ct\)</span>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+c_0(x) &amp;= b(x) \cdot u(x) + e_0(x) + m(x) \\[6pt]
+       &amp;= (-2-7x) \cdot (1-x) -1 +2\,000 \\[6pt]
+       &amp;= 1\,990-5x \\[12pt]
+c_1(x) &amp;= a(x) \cdot u(x) + e_1(x) \\[6pt]
+       &amp;= (5+2x) \cdot (1-x) +1 \\[6pt]
+       &amp;= 8-3x
+\end{aligned}
+\]</div>
+<p>Our ciphertext is therefore:</p>
+<div class="arithmatex">\[
+ct=\left(1\,990-5x,\;8-3x\right)
+\]</div>
+<p>A small note: even though we omitted it from the notation to avoid turning every formula into a mini stroke, all operations
+are performed in the ring and therefore undergo both polynomial reduction and reduction modulo <span class="arithmatex">\(q\)</span>.</p>
+<p>Using the Python code we wrote, we can encrypt our message:</p>
+<p><a id="snippet5"></a></p>
+<div class="highlight"><pre><span></span><code><span class="n">q</span> <span class="o">=</span> <span class="mi">10_007</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">scale</span> <span class="o">=</span> <span class="mi">1_000</span>
+<span class="n">value</span> <span class="o">=</span> <span class="mf">2.0</span>
+
+<span class="o">...</span>
+
+<span class="c1"># Toy encoding of value at the chosen scale: plaintext = m(x) = 2000</span>
+<span class="n">plaintext</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="nb">int</span><span class="p">(</span><span class="n">value</span> <span class="o">*</span> <span class="n">scale</span><span class="p">)])</span>
+
+<span class="c1"># s(x) = x + 1, a(x) = 2x + 5, e(x) = 1</span>
+<span class="n">secret_key</span> <span class="o">=</span> <span class="n">SecretKey</span><span class="p">(</span><span class="n">polynomial</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">e</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">public_key</span> <span class="o">=</span> <span class="n">PublicKey</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">polynomial_ring</span><span class="o">=</span><span class="n">ring</span><span class="p">,</span> <span class="n">secret_key</span><span class="o">=</span><span class="n">secret_key</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">e</span><span class="o">=</span><span class="n">e</span><span class="p">)</span>
+
+<span class="c1"># u(x) = 1 - x, e0(x) = -1, e1(x) = 1</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">e0</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">e1</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="n">encryptor</span> <span class="o">=</span> <span class="n">Encryptor</span><span class="p">(</span><span class="n">polynomial_ring</span><span class="o">=</span><span class="n">ring</span><span class="p">)</span>
+<span class="n">ciphertext</span> <span class="o">=</span> <span class="n">encryptor</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">plaintext</span><span class="o">=</span><span class="n">plaintext</span><span class="p">,</span> <span class="n">public_key</span><span class="o">=</span><span class="n">public_key</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">u</span><span class="p">,</span> <span class="n">e0</span><span class="o">=</span><span class="n">e0</span><span class="p">,</span> <span class="n">e1</span><span class="o">=</span><span class="n">e1</span><span class="p">)</span>
+
+<span class="c1"># c0(x) = 10002x + 1990, c1(x) = 10004x + 8</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c0(x) ="</span><span class="p">,</span> <span class="n">ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">c0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c1(x) ="</span><span class="p">,</span> <span class="n">ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">c1</span><span class="p">))</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 5. Encryption Example</p>
+<p>If you are wondering why some values are different, know that it is not an error; the values have simply been reduced modulo
+<span class="arithmatex">\(q\)</span> and so, for example, <span class="arithmatex">\(-5 \equiv 10\,002 \pmod{10\,007}\)</span>.</p>
+<h5 id="decryption">Decryption<a class="headerlink" href="#decryption" title="Permanent link"> </a></h5>
+<p>Now let us try to decrypt it:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\bar{m}(x) &amp;= c_0(x) + c_1(x) \cdot s(x) \\[6pt]
+           &amp;= (1\,990-5x) + (8-3x) \cdot (1+x) \\[6pt]
+           &amp;= (1\,990-5x) + 11+5x \\[6pt]
+           &amp;= 2\,001
+\end{aligned}
+\]</div>
+<p>We started from:</p>
+<div class="arithmatex">\[
+m(x)=2\,000
+\]</div>
+<p>and obtained:</p>
+<div class="arithmatex">\[
+\bar{m}(x)=2\,001
+\]</div>
+<p>The overall encryption noise is therefore:</p>
+<div class="arithmatex">\[
+\eta(x)=1
+\]</div>
+<p>Indeed:</p>
+<div class="arithmatex">\[
+\bar{m}(x)=m(x)+\eta(x)=2\,000+1=2\,001
+\]</div>
+<p>At this point, we remove the scale component <span class="arithmatex">\(\Delta\)</span> and obtain our decoded value:</p>
+<div class="arithmatex">\[
+\frac{2\,001}{1\,000}=2.001
+\]</div>
+<p>We therefore started from:</p>
+<div class="arithmatex">\[
+2.0
+\]</div>
+<p>and recovered:</p>
+<div class="arithmatex">\[
+2.001
+\]</div>
+<p>The value is not identical to the original one, but the error is only:</p>
+<div class="arithmatex">\[
+|2.001-2.0|=0.001
+\]</div>
+<p>And this is exactly the behavior we expect from CKKS. We do not eliminate the noise to reconstruct exactly <span class="arithmatex">\(m(x)\)</span>, but
+keep it <strong>sufficiently small</strong> relative to the scale so that, after decoding, the obtained value is a good approximation
+of the original one.</p>
+<p>Let us conclude with the Python code for decryption:</p>
+<p><a id="snippet6"></a></p>
+<div class="highlight"><pre><span></span><code><span class="n">decryptor</span> <span class="o">=</span> <span class="n">Decryptor</span><span class="p">(</span><span class="n">polynomial_ring</span><span class="o">=</span><span class="n">ring</span><span class="p">)</span>
+
+<span class="n">decrypted_plaintext</span> <span class="o">=</span> <span class="n">decryptor</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">=</span><span class="n">ciphertext</span><span class="p">,</span> <span class="n">secret_key</span><span class="o">=</span><span class="n">secret_key</span><span class="p">)</span>
+<span class="n">decoded_value</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">polynomial</span><span class="o">=</span><span class="n">decrypted_plaintext</span><span class="p">,</span> <span class="n">expected_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="c1"># Decrypted plaintext = 2001, decoded value = 2.001</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Decrypted plaintext:"</span><span class="p">,</span> <span class="n">ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">decrypted_plaintext</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Decoded value:"</span><span class="p">,</span> <span class="n">decoded_value</span><span class="p">)</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 6. Decryption Example</p>
+<h3 id="conclusions">Conclusions<a class="headerlink" href="#conclusions" title="Permanent link"> </a></h3>
+<p>And this month, too, ends next month. But since we are already up to four, it is worth taking stock of the situation.
+We started with real values, turned them into polynomials, introduced scale, rescaling, and the modulus chain and, finally,
+in this part, we also built an actual ciphertext. So we now have practically all the main ingredients on the table:</p>
+<ul>
+<li>we know how to represent the message</li>
+<li>we know how to encrypt and decrypt it</li>
+<li>we know where the noise comes from</li>
+<li>we know that the scale must be kept under control</li>
+<li>we know that every rescaling consumes a level of the chain</li>
+</ul>
+<p>However, the most interesting part is still missing: actually performing computations on ciphertexts. Encrypting a value and then decrypting it is fine,
+but if we stopped here, we would simply have built a cryptosystem far more complicated than necessary.
+The fun of <strong>homomorphic encryption</strong> comes when we start adding and multiplying without ever returning to the clear.
+In the next part, we will therefore see what happens when we start performing operations directly on ciphertexts: we will begin with addition,
+which fortunately should not hold too many surprises, before getting to multiplication, where things start getting fucked up.
+In short, starting with the next part, we will stop building CKKS and finally start using it. In the meantime, have fun
+with the <a href="https://github.com/lucadivit/LikeSaintThomas/tree/main/part_4">code</a>.</p>
+<p>Until next time.</p>
+            </div>
+        </section>
+
+        <aside class="article-support" aria-label="Support the blog on Buy Me a Coffee">
+            <a class="article-support-link" href="https://buymeacoffee.com/lucadivit" target="_blank" rel="noopener noreferrer" aria-label="Support the blog on Buy Me a Coffee (opens in a new tab)">
+                <picture class="article-support-picture">
+                    <source srcset="https://www.lucadivita.it/images/logo/bmc-full-logo-dark.svg" media="(prefers-color-scheme: dark)">
+                    <img class="article-support-image" src="https://www.lucadivita.it/images/logo/bmc-full-logo-light.svg" alt="" width="4169" height="913" loading="lazy" decoding="async">
+                </picture>
+            </a>
+        </aside>
+
+        <section class="article-extras">
+            <aside class="article-extra-related" id="related-posts">
+                <h3>Related Posts</h3>
+                <ol class="article-related-list">
+                    <li><a href="/en/teoria-matematica/qui-crescono-solo-polinomi/" rel="noopener noreferrer" target="_blank">Where Only Polynomials Grow</a></li>
+                    <li><a href="/en/crittografia-sicurezza/share-your-secrets-with-shamir/" rel="noopener noreferrer" target="_blank">Share Your Secrets With Shamir</a></li>
+                    <li><a href="/en/crittografia-sicurezza/like-saint-thomas-1/" rel="noopener noreferrer" target="_blank">Like Saint Thomas - 1</a></li>
+                    <li><a href="/en/crittografia-sicurezza/like-saint-thomas-2/" rel="noopener noreferrer" target="_blank">Like Saint Thomas - 2</a></li>
+                    <li><a href="/en/crittografia-sicurezza/like-saint-thomas-3/" rel="noopener noreferrer" target="_blank">Like Saint Thomas - 3</a></li>
+                </ol>
+            </aside>
+
+            <section class="article-extra-references" id="references">
+                <h3>References</h3>
+                <ol class="article-reference-list">
+                    <li>
+                        <a href="/en/crittografia-sicurezza/like-saint-thomas-3/">/en/crittografia-sicurezza/like-saint-thomas-3/</a>
+                    </li>
+                    <li>
+                        <a href="/en/crittografia-sicurezza/like-saint-thomas-2/">/en/crittografia-sicurezza/like-saint-thomas-2/</a>
+                    </li>
+                    <li>
+                        <a href="https://en.wikipedia.org/wiki/Public-key_cryptography" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Public-key_cryptography</a>
+                    </li>
+                    <li>
+                        <a href="/en/crittografia-sicurezza/like-saint-thomas-2/#dove-essi-vivono">/en/crittografia-sicurezza/like-saint-thomas-2/#dove-essi-vivono</a>
+                    </li>
+                    <li>
+                        <a href="/en/crittografia-sicurezza/like-saint-thomas-1/#rumore-rumore-ovunque">/en/crittografia-sicurezza/like-saint-thomas-1/#rumore-rumore-ovunque</a>
+                    </li>
+                    <li>
+                        <a href="https://en.wikipedia.org/wiki/Ring_learning_with_errors" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/Ring_learning_with_errors</a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/lucadivit/LikeSaintThomas/tree/main/part_4" rel="noopener noreferrer" target="_blank">https://github.com/lucadivit/LikeSaintThomas/tree/main/part_4</a>
+                    </li>
+                    <li>
+                        Homomorphic Encryption for Data Science (HE4DS)
+                    </li>
+                    <li>
+                        <a href="https://ckks.org/" rel="noopener noreferrer" target="_blank">https://ckks.org/</a>
+                    </li>
+                </ol>
+            </section>
+        </section>
+
+        <footer class="article-tags">
+            <p><strong>Tags</strong></p>
+            <ul class="article-tags-list">
+                <li><a href="/en/tag/cryptography.html">cryptography</a></li>
+                <li><a href="/en/tag/security.html">security</a></li>
+                <li><a href="/en/tag/rings.html">rings</a></li>
+                <li><a href="/en/tag/modular_arithmetic.html">modular_arithmetic</a></li>
+                <li><a href="/en/tag/homomorphism.html">homomorphism</a></li>
+                <li><a href="/en/tag/homomorphic_encryption.html">homomorphic_encryption</a></li>
+                <li><a href="/en/tag/ckks.html">ckks</a></li>
+            </ul>
+        </footer>
+
+        <section class="article-feedback" aria-label="Feedback and corrections">
+            <p><small>Typos or fixes? <a href="/en/pages/contatti/">Write to me</a>.</small></p>
+        </section>
+    </div>
+
+</article>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"><div class="reading-progress__bar"></div></div>
+</main>
+
+<script defer src="https://www.lucadivita.it/theme/site.js"></script>
+
+<script defer src="https://www.lucadivita.it/theme/umami-events.js"></script>
+
+<script type="module" defer src="https://www.lucadivita.it/theme/vendor/instant.page/instantpage.js"></script>
+
+
+<script defer src="https://www.lucadivita.it/theme/collapsible-sections.js"></script>
+<script defer src="https://www.lucadivita.it/theme/reading-progress.js"></script>
+</body>
+</html>
