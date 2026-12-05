@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Come San Tommaso - 5 - Bit Di Vita</title>
+    <meta name="description" content="Nelle puntate precedenti siamo finalmente riusciti a cifrare un messaggio senza mandare tutto a puttane. Abbiamo costruito una chiave segreta, una chiave pubblica, introdotto un po&#39; di sano rumore crittografico e ottenuto un ciphertext composto da due polinomi. Tutto molto bello, ma se ci fermassimo qui avremmo costruito una crittografia …">
+    <meta property="og:site_name" content="Bit Di Vita">
+    <meta property="og:title" content="Come San Tommaso - 5 - Bit Di Vita">
+    <meta property="og:description" content="Nelle puntate precedenti siamo finalmente riusciti a cifrare un messaggio senza mandare tutto a puttane. Abbiamo costruito una chiave segreta, una chiave pubblica, introdotto un po&#39; di sano rumore crittografico e ottenuto un ciphertext composto da due polinomi. Tutto molto bello, ma se ci fermassimo qui avremmo costruito una crittografia …">
+    <meta property="og:image" content="https://www.lucadivita.it/images/logo/logo_esteso.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.lucadivita.it/images/logo/logo_esteso.png">
+    <link rel="canonical" href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-5/">
+    <link rel="alternate" hreflang="it" href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-5/">
+    <link rel="alternate" hreflang="en" href="https://www.lucadivita.it/en/crittografia-sicurezza/like-saint-thomas-5/">
+    <link rel="alternate" hreflang="x-default" href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-5/">
+    <link rel="stylesheet" href="/theme/vendor/pico/pico.min.css">
+    <link rel="stylesheet" href="https://www.lucadivita.it/theme/site.css">
+    <link rel="stylesheet" href="https://www.lucadivita.it/theme/vendor/katex/katex.min.css">
+    <script defer src="https://www.lucadivita.it/theme/vendor/katex/katex.min.js"></script>
+    <script defer src="https://www.lucadivita.it/theme/vendor/katex/contrib/auto-render.min.js"></script>
+    <script defer src="https://www.lucadivita.it/theme/katex-init.js"></script>
+    <script defer src="/theme/vendor/umami/script.js" data-website-id="47e58b32-f06a-4bdf-92ac-69fafdb4e5a3"></script>
+</head>
+<body data-katex-enabled="true">
+<header class="site-header">
+    <nav aria-label="Primary navigation" class="site-nav">
+        <div class="site-nav-inner container">
+            <div>
+                <strong>
+                    <a class="site-brand" href="https://www.lucadivita.it/">
+                        <img class="site-logo" src="https://www.lucadivita.it/images/logo/logo.webp" alt="Bit Di Vita logo" width="128" height="128" loading="eager" decoding="async">
+                        <span>Bit Di Vita</span>
+                    </a>
+                </strong>
+            </div>
+            <div class="site-nav-right">
+                <div class="site-nav-panel site-nav-panel-desktop">
+                    <ul class="site-nav-menu">
+        <li><a href="https://www.lucadivita.it/" >Home</a></li>
+        <li><a href="https://www.lucadivita.it/archives.html" >Articoli</a></li>
+        <li><a href="https://www.lucadivita.it/pages/info/" >Esplora</a></li>
+        <li><a href="https://www.lucadivita.it/pages/cv/" >CV</a></li>
+    </ul>
+    <ul class="site-nav-lang">
+        <li>
+            <a class="site-nav-search" href="https://www.lucadivita.it/search.html" aria-label="Search">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+                </svg>
+                <span class="sr-only">Cerca</span>
+            </a>
+        </li>
+        <li>
+            <a href="/crittografia-sicurezza/like-saint-thomas-5/" hreflang="it" title="Italian" aria-current="page">
+                <img class="lang-flag" src="https://www.lucadivita.it/images/flags/it.webp" alt="Italian" width="318" height="212" decoding="async">
+                <span class="sr-only">Italian</span>
+            </a>
+        </li>
+        <li>
+            <a href="/en/crittografia-sicurezza/like-saint-thomas-5/" hreflang="en" title="English" >
+                <img class="lang-flag" src="https://www.lucadivita.it/images/flags/en.webp" alt="English" width="318" height="212" decoding="async">
+                <span class="sr-only">English</span>
+            </a>
+        </li>
+    </ul>
+
+                </div>
+                <button type="button" class="site-nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="site-nav-backdrop" hidden></div>
+<div class="site-nav-panel site-nav-panel-drawer">
+    <ul class="site-nav-menu">
+        <li><a href="https://www.lucadivita.it/" >Home</a></li>
+        <li><a href="https://www.lucadivita.it/archives.html" >Articoli</a></li>
+        <li><a href="https://www.lucadivita.it/pages/info/" >Esplora</a></li>
+        <li><a href="https://www.lucadivita.it/pages/cv/" >CV</a></li>
+    </ul>
+    <ul class="site-nav-lang">
+        <li>
+            <a class="site-nav-search" href="https://www.lucadivita.it/search.html" aria-label="Search">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+                </svg>
+                <span class="sr-only">Cerca</span>
+            </a>
+        </li>
+        <li>
+            <a href="/crittografia-sicurezza/like-saint-thomas-5/" hreflang="it" title="Italian" aria-current="page">
+                <img class="lang-flag" src="https://www.lucadivita.it/images/flags/it.webp" alt="Italian" width="318" height="212" decoding="async">
+                <span class="sr-only">Italian</span>
+            </a>
+        </li>
+        <li>
+            <a href="/en/crittografia-sicurezza/like-saint-thomas-5/" hreflang="en" title="English" >
+                <img class="lang-flag" src="https://www.lucadivita.it/images/flags/en.webp" alt="English" width="318" height="212" decoding="async">
+                <span class="sr-only">English</span>
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+<main id="content" class="container">
+<article>
+    <header>
+        <h1>Come San Tommaso - 5</h1>
+        <p>
+            <small class="archive-category">
+                <a href="https://www.lucadivita.it/category/crittografia-sicurezza.html">Crittografia & Sicurezza</a>
+            </small>
+            <small class="archive-meta">
+                <time datetime="2026-12-01T00:00:00+01:00">01 dicembre 2026</time>
+            </small>
+            <small class="archive-meta article-level-meta">
+                <span class="level-badge level--advanced">Livello: Avanzato</span>
+            </small>
+        </p>
+    </header>
+
+    <aside class="toc" aria-label="Table of contents">
+        <h2>Contenuti</h2>
+                <div class="toc">
+<ul>
+<li><a href="#inizino-le-danze">Inizino Le Danze</a><ul>
+<li><a href="#la-danza-della-somma">La Danza Della Somma</a></li>
+<li><a href="#la-danza-della-moltiplicazione">La Danza Della Moltiplicazione</a></li>
+</ul>
+</li>
+<li><a href="#questione-di-relinea">Questione Di (Re)Linea</a></li>
+<li><a href="#il-waltzer-della-moltiplicazione">Il Waltzer Della Moltiplicazione</a></li>
+<li><a href="#guidare-le-danze">Guidare Le Danze</a><ul>
+<li><a href="#somma-stessa-scala-livello-diverso">Somma: Stessa Scala, Livello Diverso</a></li>
+<li><a href="#somma-stesso-livello-scala-diversa">Somma: Stesso Livello, Scala Diversa</a></li>
+<li><a href="#moltiplicazione-stessa-scala-livello-diverso">Moltiplicazione: Stessa Scala, Livello Diverso</a></li>
+<li><a href="#moltiplicazione-stesso-livello-scala-diversa">Moltiplicazione: Stesso Livello, Scala Diversa</a></li>
+</ul>
+</li>
+<li><a href="#conclusioni">Conclusioni</a></li>
+<li><a href="#related-posts">Consigliati</a></li><li><a href="#references">Riferimenti</a></li></ul>
+</div>
+    </aside>
+
+    <div class="article-sections">
+        <section>
+            <div class="article-body">
+                
+<p>Nelle <a href="/crittografia-sicurezza/like-saint-thomas-4/">puntate precedenti</a> siamo finalmente 
+riusciti a <strong>cifrare</strong> un messaggio senza mandare tutto a puttane. Abbiamo costruito una <strong>chiave segreta</strong>, 
+una <strong>chiave pubblica</strong>, introdotto un po' di sano <strong>rumore crittografico</strong> e ottenuto un <strong>ciphertext</strong> composto da due <strong>polinomi</strong>.
+Tutto molto bello, ma se ci fermassimo qui avremmo costruito una crittografia asimmetrica inutilmente complicata.
+Il motivo per cui ci siamo infilati in CKKS è un altro: vogliamo fare <strong>calcoli</strong> direttamente sui dati cifrati, 
+senza doverli prima decifrare. In altre parole, vogliamo passare da una situazione del tipo:</p>
+<div class="arithmatex">\[
+m \longrightarrow Enc(m) \longrightarrow Dec(Enc(m)) \approx m
+\]</div>
+<p>a qualcosa di molto più interessante:</p>
+<div class="arithmatex">\[
+Enc(m_1), \; Enc(m_2) \longrightarrow Enc(m_1 \circ m_2)
+\]</div>
+<p>dove <span class="arithmatex">\(\circ\)</span> rappresenta un'operazione, come una somma o una moltiplicazione.
+Ed è qui che la crittografia diventa davvero omomorfica. Ed è qui che vedremo come <strong>sommare</strong> e <strong>moltiplicare</strong> 
+due messaggi cifrati senza mai decifrarli. Ci faranno visita vecchi amici, come il <strong>rescaling</strong> e 
+ne vedremo di nuovi, come il <strong>relinearization</strong>. Insomma, una cazzo di <strong>lambada</strong>. Quindi iniziamo a ballare.</p>
+<h3 id="inizino-le-danze">Inizino Le Danze<a class="headerlink" href="#inizino-le-danze" title="Permanent link"> </a></h3>
+<p>Partiamo dalla cosa più semplice che possiamo fare con due ciphertext: <strong>sommarli</strong>.</p>
+<h4 id="la-danza-della-somma">La Danza Della Somma<a class="headerlink" href="#la-danza-della-somma" title="Permanent link"> </a></h4>
+<p>Supponiamo di avere due messaggi <span class="arithmatex">\(m_1(x)\)</span> e <span class="arithmatex">\(m_2(x)\)</span> cifrati. Come abbiamo visto nella <a href="/crittografia-sicurezza/like-saint-thomas-4/#mbare-san-pietro">parte precedente</a>, 
+ciascun ciphertext è composto da due polinomi:</p>
+<div class="arithmatex">\[
+ct_{m_1} = \left(c_{0,m_1}(x), c_{1,m_1}(x) \right), \quad ct_{m_2} = \left(c_{0,m_2}(x), c_{1,m_2}(x)\right)
+\]</div>
+<p>Per eseguire la somma, non dobbiamo inventarci niente di particolarmente esotico, 
+ci basta sommare tra loro le <strong>singole componenti</strong>:</p>
+<p><a id="ciphertext-addition"></a></p>
+<div class="arithmatex">\[
+ct_{\text{sum}} = \left( c_{0,m_1}(x) + c_{0,m_2}(x),\quad c_{1,m_1}(x) + c_{1,m_2}(x) \right)
+\]</div>
+<p class="formula-caption">Formula 1. Somma Tra Ciphertext</p>
+<p>Prima di metterci a sommare, o, più in generale, a fare qualsiasi operazione tra due ciphertext, dobbiamo assicurarci che 
+siano <strong>compatibili</strong>. Per la somma vuol dire lavorare allo stesso <strong>livello</strong> e con la stessa <strong>scala</strong> (introdotti <a href="/crittografia-sicurezza/like-saint-thomas-3/">qui</a>). 
+Questo perché, nell'addizione, le scale <strong>non si sommano</strong> (<a href="/crittografia-sicurezza/like-saint-thomas-3/#le-dimensioni-contano">vedi qui</a>). Se sono uguali o già allineate, 
+il risultato <strong>conserva</strong> la scala comune <span class="arithmatex">\(\Delta\)</span>. Se le scale sono diverse, i plaintext codificati <em>non rappresentano lo stesso tipo di quantità</em> e vanno 
+<strong>allineati</strong> prima della somma, pena avere un <em>risultato senza senso</em>. Se una delle due condizioni non è soddisfatta,
+dobbiamo prima <strong>allineare</strong> i due ciphertext e sfido chiunque a lavorare gratis più del dovuto. Per cui la cosa è semplice:</p>
+<blockquote>
+<p>Bisogna progettare correttamente fin dal principio moduli e scale!</p>
+</blockquote>
+<p><em>Come?!</em> Direte voi. Beh, molto semplice, seguendo questi cinque step:</p>
+<ol>
+<li>Scegliere una scala target <span class="arithmatex">\(\Delta\)</span></li>
+<li>Scegliere i moduli <span class="arithmatex">\(q_i\)</span> (circa) della stessa grandezza di <span class="arithmatex">\(\Delta\)</span></li>
+<li>Dimensionare la modulus chain in base alla profondità moltiplicativa necessaria.</li>
+<li>Dopo ogni moltiplicazione fare il rescaling per riportare la scala a <span class="arithmatex">\(\Delta\)</span> e il modulo a <span class="arithmatex">\(q_i\)</span></li>
+<li>I primi quattro step ci assicurano (quasi) che le scale rimangano compatibili, ma non ci sono garanzie sul livello. Ricordiamoci un mantra: <em>la scala può tornare allo stesso valore anche se il livello è cambiato</em>.
+In questo caso si procede facendo il <strong>modulus switching</strong> per riportare il ciphertext al livello desiderato. Cioè, scendiamo di livello con il modulo, lasciando inalterata la scala.</li>
+</ol>
+<p>Ok, ho un po' divagato, torniamo alla somma e cerchiamo di capire perché funziona, supponendo che non vi sia il problema della scala (perché siamo bravi
+e abbiamo seguito le cinque regole). Ricordiamoci che un ciphertext viene decifrato calcolando:</p>
+<div class="arithmatex">\[
+c_0(x) + c_1(x) \cdot s(x)
+\]</div>
+<p>applicandolo alla nostra somma otteniamo:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\bar{m}_{sum}(x)
+&amp;=
+\left(c_{0,m_1}(x) + c_{0,m_2}(x)\right)
++
+\left(c_{1,m_1}(x) + c_{1,m_2}(x)\right) \cdot s(x)
+\\[6pt]
+&amp;=
+\left(c_{0,m_1}(x) + c_{1,m_1}(x) \cdot s(x)\right)
++
+\left(c_{0,m_2}(x) + c_{1,m_2}(x) \cdot s(x)\right)
+\\[6pt]
+&amp;=
+m_1(x) + \eta_1(x) + m_2(x) + \eta_2(x)
+\\[6pt]
+&amp;=
+m_1(x) + m_2(x) + \eta_1(x) + \eta_2(x)
+\end{aligned}
+\]</div>
+<p>In pratica, decifrando la somma dei due ciphertext otteniamo la somma dei due plaintext, 
+più il <strong>rumore</strong> (che deve essere piccolo) che ciascuna cifratura si portava dietro.</p>
+<p>Possiamo quindi scrivere, in maniera più compatta:</p>
+<div class="arithmatex">\[
+Dec(ct_{m_1} + ct_{m_2})
+\approx
+m_1 + m_2
+\]</div>
+<p>Dal punto di vista della scala, supponendo di aver seguito le regole (se no vi attaccate), il risultato continua ad essere dell'ordine <span class="arithmatex">\(\Delta\)</span>:</p>
+<div class="arithmatex">\[
+\Delta + \Delta \longrightarrow \Delta
+\]</div>
+<p>Fino qui tutto chiaro. Sapete come può essere ancora più chiaro? Con un esempio pratico. 
+Partiamo dagli stessi parametri utilizzati nella <a href="/crittografia-sicurezza/like-saint-thomas-4/#una-scala-per-il-paradiso">parte precedente</a>. 
+Lavoriamo quindi nell'anello:</p>
+<div class="arithmatex">\[
+R_q = \mathbb{Z}_{10\,007}[x]/(x^2+1)
+\]</div>
+<p>con scala:</p>
+<div class="arithmatex">\[
+\Delta = 1\,000
+\]</div>
+<p>Supponiamo di voler sommare i valori:</p>
+<div class="arithmatex">\[
+2.0 + 3.0
+\]</div>
+<p>Dopo l'encoding otteniamo i due plaintext:</p>
+<div class="arithmatex">\[
+m_1(x)=2\,000, \quad m_2(x)=3\,000
+\]</div>
+<p>ed applicando la cifratura otteniamo (utilizzando gli stessi polinomi casuali della parte precedente):</p>
+<div class="arithmatex">\[
+ct_{m_1} = \left( 1\,990-5x,\; 8-3x \right)
+\]</div>
+<p>mentre per <span class="arithmatex">\(m_2\)</span>, utilizzando la stessa chiave pubblica <span class="arithmatex">\(pk=\left( -2 - 7x, \; 5 + 2x \right)\)</span> ma nuovi polinomi casuali, otteniamo:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+u(x) &amp;= 1+x \\[6pt]
+e_0(x) &amp;= 1 \\[6pt]
+e_1(x) &amp;= -1
+\end{aligned}
+\]</div>
+<p>e quindi:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+c_{0,m_2}(x)
+&amp;= (-2 - 7x) \cdot (1+x) + 1 + 3\,000 \\[6pt]
+&amp;= 3\,006-9x \\[12pt]
+c_{1,m_2}(x) &amp;= (5+2x) \cdot (1+x) - 1 \\[6pt]
+&amp;= 2 + 7x
+\end{aligned}
+\]</div>
+<p>ottenendo il ciphertext:</p>
+<div class="arithmatex">\[
+ct_{m_2} = \left( 3\,006 - 9x, \; 2 + 7x \right)
+\]</div>
+<p>A questo punto non dobbiamo fare altro che sommare tra loro le rispettive componenti:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+ct_{\text{sum}}
+&amp;= ct_{m_1}+ct_{m_2} \\[6pt]
+&amp;= \left( 1\,990 - 5x + 3\,006 - 9x, \; 8-3x+2+7x \right) \\[6pt]
+&amp;= \left( 4\,996 - 14x, \; 10 + 4x \right)
+\end{aligned}
+\]</div>
+<p>Ora decifriamo il risultato:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\bar{m}_{sum}(x)
+&amp;= (4\,996-14x) + (10+4x) \cdot (1+x) \\[6pt]
+&amp;= (4\,996-14x) + (6+14x) \\[6pt]
+&amp;= 5\,002
+\end{aligned}
+\]</div>
+<p>Togliendo la scala otteniamo:</p>
+<div class="arithmatex">\[
+\frac{5\,002}{1\,000}=5.002
+\]</div>
+<p>Eravamo partiti da:</p>
+<div class="arithmatex">\[
+2.0+3.0=5.0
+\]</div>
+<p>e abbiamo ottenuto:</p>
+<div class="arithmatex">\[
+5.002
+\]</div>
+<p>Il piccolo scarto deriva, ancora una volta, dal rumore presente nei due ciphertext.
+Ed eccola qua, finalmente, la <strong>prima vera operazione omomorfica della serie</strong>. Abbiamo sommato due valori 
+lavorando direttamente sui ciphertext, senza mai <strong>decifrarli</strong>.</p>
+<h4 id="la-danza-della-moltiplicazione">La Danza Della Moltiplicazione<a class="headerlink" href="#la-danza-della-moltiplicazione" title="Permanent link"> </a></h4>
+<p>Se la somma è stata una danza abbastanza tranquilla, con la moltiplicazione iniziamo a bestemmiare.
+Prendiamo nuovamente i nostri due ciphertext:</p>
+<div class="arithmatex">\[
+ct_{m_1} = \left(c_{0,m_1}(x), \; c_{1,m_1}(x)\right), \quad ct_{m_2} = \left(c_{0,m_2}(x), \; c_{1,m_2}(x) \right)
+\]</div>
+<p>Anche qui i ciphertext devono trovarsi allo <strong>stesso livello</strong> e quindi avere lo <strong>stesso modulo</strong>. Le scale, invece, vengono moltiplicate. Non devono 
+necessariamente essere uguali, ma il risultato dovrà poi essere riportato a una scala gestibile con il rescaling.</p>
+<p>Sappiamo che, quando vengono decifrati usando la chiave segreta <span class="arithmatex">\(s(x)\)</span>, otteniamo rispettivamente:</p>
+<div class="arithmatex">\[
+c_{0,m_1}(x) + c_{1,m_1}(x) \cdot s(x), \quad c_{0,m_2}(x) + c_{1,m_2}(x) \cdot s(x)
+\]</div>
+<p>Per capire quale forma deve avere il ciphertext che rappresenta il prodotto <span class="arithmatex">\(m_1(x) \cdot m_2(x)\)</span>, possiamo 
+quindi moltiplicare queste due espressioni:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+&amp;\left( c_{0,m_1}(x) + c_{1,m_1}(x) \cdot s(x) \right) \cdot \left( c_{0,m_2}(x) + c_{1,m_2}(x) \cdot s(x) \right) = \\[6pt]
+&amp;= c_{0,m_1}(x) \cdot c_{0,m_2}(x) \; + \\[6pt]
+&amp;+ \left( c_{0,m_1}(x) \cdot c_{1,m_2}(x) + c_{1,m_1}(x) \cdot c_{0,m_2}(x) \right) \cdot s(x) \; + \\[6pt]
+&amp;+ c_{1,m_1}(x) \cdot c_{1,m_2}(x) \cdot s^2(x)
+\end{aligned}
+\]</div>
+<p>Possiamo quindi raccogliere i tre termini ottenuti definendo:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+d_0(x) 
+&amp;=
+c_{0,m_1}(x) \cdot c_{0,m_2}(x) \\[6pt]
+d_1(x) &amp;= c_{0,m_1}(x) \cdot c_{1,m_2}(x) + c_{1,m_1}(x) \cdot c_{0,m_2}(x) \\[6pt]
+d_2(x) &amp;= c_{1,m_1}(x) \cdot c_{1,m_2}(x)
+\end{aligned}
+\]</div>
+<p>e ottenere quindi il ciphertext risultante:</p>
+<p><a id="ciphertext-multiplication"></a></p>
+<div class="arithmatex">\[
+\left(d_0(x), \; d_1(x), \; d_2(x) \right)
+\]</div>
+<p class="formula-caption">Formula 2. Moltiplicazione Tra Ciphertext</p>
+<p>Se ora andassimo a decifrare il risultato, otterremmo:</p>
+<div class="arithmatex">\[
+d_0(x) + d_1(x) \cdot s(x) + d_2(x) \cdot s^2(x)
+\]</div>
+<p>che, per come abbiamo costruito <span class="arithmatex">\(d_0(x)\)</span>, <span class="arithmatex">\(d_1(x)\)</span> e <span class="arithmatex">\(d_2(x)\)</span>, equivale proprio a:</p>
+<div class="arithmatex">\[
+\left( c_{0,m_1}(x)+c_{1,m_1}(x) \cdot s(x) \right) \cdot \left( c_{0,m_2}(x)+c_{1,m_2}(x) \cdot s(x) \right)
+\]</div>
+<p>e quindi, tenendo conto del rumore presente nei due ciphertext:</p>
+<div class="arithmatex">\[
+\left( m_1(x)+\eta_1(x) \right) \cdot \left( m_2(x)+\eta_2(x) \right)
+\]</div>
+<p>Sviluppando:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+&amp; \bar{m}_{mult}(x) = m_1(x) \cdot m_2(x) \; + \\[6pt]
+&amp;+ m_1(x) \cdot \eta_2(x) \; + \\[6pt] 
+&amp;+ m_2(x) \cdot \eta_1(x) \; + \\[6pt]
+&amp;+ \eta_1(x) \cdot \eta_2(x)
+\end{aligned}
+\]</div>
+<p>e quindi, in maniera compatta:</p>
+<div class="arithmatex">\[
+Dec(ct_{m_1}\cdot ct_{m_2}) \approx m_1 \cdot m_2
+\]</div>
+<p>Ovviamente questa cosa è valida fintanto che il rumore rimane piccolo. Diciamo che
+fin qui va tutto bene. La moltiplicazione funziona.</p>
+<p>Peccato che nel frattempo sia comparso un problema che con la somma non avevamo. Siamo partiti da ciphertext composti da due polinomi,</p>
+<div class="arithmatex">\[
+(c_0,c_1)
+\]</div>
+<p>e ci siamo ritrovati con un ciphertext composto da <strong>tre elementi</strong>:</p>
+<div class="arithmatex">\[
+(d_0, \; d_1, \; d_2)
+\]</div>
+<p>Il motivo è quel termine <span class="arithmatex">\(s^2(x)\)</span> comparso durante lo sviluppo del prodotto. E se continuassimo a moltiplicare 
+ciphertext senza fare nulla, il numero delle componenti continuerebbe a crescere. Insomma siamo partiti 
+con una moltiplicazione e ci siamo ritrovati un problema da risolvere.</p>
+<p>In aggiunta c'è un'altra cosa che durante questi conti è rimasta nascosta. I due plaintext <span class="arithmatex">\(m_1(x)\)</span> e <span class="arithmatex">\(m_2(x)\)</span> 
+rappresentano valori codificati utilizzando la scala <span class="arithmatex">\(\Delta\)</span>. Se, ad esempio:</p>
+<div class="arithmatex">\[
+m_1(x) \approx v_1 \cdot \Delta
+\]</div>
+<p>e:</p>
+<div class="arithmatex">\[
+m_2(x) \approx v_2 \cdot \Delta
+\]</div>
+<p>moltiplicandoli otteniamo:</p>
+<div class="arithmatex">\[
+m_1(x) \cdot m_2(x) \approx v_1 \cdot v_2 \cdot \Delta^2
+\]</div>
+<p>La moltiplicazione non ha quindi fatto crescere soltanto il numero di componenti del 
+ciphertext, ma anche la sua scala:</p>
+<div class="arithmatex">\[
+\Delta \cdot \Delta = \Delta^2
+\]</div>
+<p>Come detto, possiamo beatamente ignorare il problema dell'allineamento delle scale perché, dovendole moltiplicare, il risultato ne avrà semplicemente una nuova.
+Qui il problema è un altro, ossia che cresce troppo. Ma noi siamo bravi e sappiamo già come 
+risolverlo: basta fare il <strong>rescaling</strong>. Ricordate, modulus chain e bla bla bla? <a href="/crittografia-sicurezza/like-saint-thomas-3/#una-dimensione-dopo-laltra">qui</a></p>
+<p>La regola della moltiplicazione, quindi, è questa: le scale possono anche essere diverse, ma il livello deve essere lo stesso. Se viene meno 
+questo punto, si fa modulus switching lasciando <strong>inalterata</strong> la scala.</p>
+<p>A questo punto dovremmo vedere un esempio ma ci manca un pezzo. Non sappiamo ancora
+come <strong>eliminare</strong> il termine <span class="arithmatex">\(s^2(x)\)</span> che ci sta in mezzo le palle. Quindi rimandiamo l'esempio a tra pochissimo.</p>
+<h3 id="questione-di-relinea">Questione Di (Re)Linea<a class="headerlink" href="#questione-di-relinea" title="Permanent link"> </a></h3>
+<p>Abbiamo quindi un ciphertext della forma:</p>
+<div class="arithmatex">\[
+\left(d_0(x), \; d_1(x), \; d_2(x) \right)
+\]</div>
+<p>che viene decifrato calcolando:</p>
+<div class="arithmatex">\[
+d_0(x) + d_1(x) \cdot s(x) + d_2(x) \cdot s^2(x)
+\]</div>
+<p>Fino a prima della moltiplicazione, invece, i nostri ciphertext avevano sempre la più comoda forma:</p>
+<div class="arithmatex">\[
+\left( c_0(x), \; c_1(x) \right)
+\]</div>
+<p>e per decifrarli ci bastava:</p>
+<div class="arithmatex">\[
+c_0(x) + c_1(x) \cdot s(x)
+\]</div>
+<p>Il nostro obiettivo è quindi abbastanza chiaro: dobbiamo trovare un modo per trasformare il termine</p>
+<div class="arithmatex">\[
+d_2(x) \cdot s^2(x)
+\]</div>
+<p>in qualcosa che dipenda nuovamente soltanto da <span class="arithmatex">\(s(x)\)</span>, riportando così il ciphertext da tre a due componenti.
+Questa operazione prende il nome di <strong>relinearization</strong>.
+L'idea è costruire una nuova chiave ausiliaria, chiamata <strong>relinearization key</strong>, che ci permetta di lavorare con <span class="arithmatex">\(s^2(x)\)</span> senza conoscere direttamente la chiave segreta <span class="arithmatex">\(s(x)\)</span>.</p>
+<p>Come abbiamo fatto nella <a href="/crittografia-sicurezza/like-saint-thomas-4/#mbare-san-pietro">parte precedente</a>, scegliamo un polinomio casuale <span class="arithmatex">\(a_r(x)\)</span> e un piccolo errore <span class="arithmatex">\(e_r(x)\)</span> e costruiamo:</p>
+<div class="arithmatex">\[
+b_r(x) = -a_r(x) \cdot s(x) + e_r(x) + s^2(x) \pmod q 
+\]</div>
+<p>La relinearization key (che, prima che me lo chiediate, è pubblica) sarà quindi:</p>
+<p><a id="relinearization-key"></a></p>
+<div class="arithmatex">\[
+rk = \left(b_r(x), \; a_r(x) \right)
+\]</div>
+<p class="formula-caption">Formula 3. Relinearization Key</p>
+<p>In codice abbiamo:</p>
+<p><a id="snippet1"></a></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">RelinearizationKey</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">a</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_b</span> <span class="o">=</span> <span class="n">b</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_a</span> <span class="o">=</span> <span class="n">a</span>
+
+    <span class="o">...</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span> <span class="nf">generate</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">polynomial_ring</span><span class="p">:</span> <span class="n">PolynomialRing</span><span class="p">,</span> <span class="n">secret_key</span><span class="p">:</span> <span class="n">SecretKey</span><span class="p">,</span>
+                 <span class="n">a</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">e</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="s2">"RelinearizationKey"</span><span class="p">:</span>
+        <span class="n">s_squared</span> <span class="o">=</span> <span class="n">polynomial_ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">secret_key</span><span class="o">.</span><span class="n">polynomial</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">secret_key</span><span class="o">.</span><span class="n">polynomial</span><span class="p">)</span>
+        <span class="n">a_times_s</span> <span class="o">=</span> <span class="n">polynomial_ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">secret_key</span><span class="o">.</span><span class="n">polynomial</span><span class="p">)</span>
+
+        <span class="n">minus_a_times_s</span> <span class="o">=</span> <span class="n">polynomial_ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="o">-</span><span class="n">coefficient</span> <span class="k">for</span> <span class="n">coefficient</span> <span class="ow">in</span> <span class="n">a_times_s</span><span class="p">])</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">minus_a_times_s</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">e</span><span class="p">)</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">s_squared</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="n">a</span><span class="p">)</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 1. Classe <code>RelinearizationKey</code></p>
+<p>Se sommiamo le sue due componenti utilizzando la chiave segreta otteniamo:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+b_r(x) + a_r(x) \cdot s(x)
+&amp;= -a_r(x) \cdot s(x) + e_r(x) + s^2(x) + a_r(x) \cdot s(x) \\[6pt]
+&amp;= s^2(x)+e_r(x)
+\end{aligned}
+\]</div>
+<p>In altre parole la coppia <span class="arithmatex">\(\left( b_r(x), \; a_r(x) \right)\)</span> rappresenta, a meno di un piccolo errore, proprio il termine <span class="arithmatex">\(s^2(x)\)</span> che vogliamo levarci dalle palle.</p>
+<p>A questo punto possiamo usare la relazione appena trovata:</p>
+<div class="arithmatex">\[
+b_r(x) + a_r(x) \cdot s(x) - e_r(x) = s^2(x)
+\]</div>
+<p>e quindi, a meno del piccolo errore <span class="arithmatex">\(e_r(x)\)</span>:</p>
+<div class="arithmatex">\[
+s^2(x) \approx b_r(x) + a_r(x) \cdot s(x)
+\]</div>
+<p>Possiamo allora sostituire il termine <span class="arithmatex">\(s^2(x)\)</span> presente nella decifratura del ciphertext a tre componenti:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+d_0(x)+d_1(x)\cdot s(x)+d_2(x)\cdot s^2(x)
+&amp;= \left( d_0(x)+d_2(x)\cdot b_r(x) \right) + \left( d_1(x) + d_2(x)\cdot a_r(x) \right) \cdot s(x) - d_2(x) \cdot e_r(x) \\[6pt]
+&amp;\approx \left( d_0(x) + d_2(x) \cdot b_r(x) \right) + \left( d_1(x) + d_2(x) \cdot a_r(x) \right) \cdot s(x)
+\end{aligned}
+\]</div>
+<p>Ed ecco qua: il termine esplicito in <span class="arithmatex">\(s^2(x)\)</span> è sparito, ma il contributo di <span class="arithmatex">\(d_2(x)\)</span> non è stato eliminato, 
+è stato assorbito nelle due componenti che dipendono soltanto da <span class="arithmatex">\(1\)</span> e da <span class="arithmatex">\(s(x)\)</span>.
+Possiamo quindi definire:</p>
+<p><a id="relinearization"></a></p>
+<div class="arithmatex">\[
+\begin{aligned}
+c'_0(x) 
+&amp;= d_0(x) + d_2(x)\cdot b_r(x) \\[6pt]
+c'_1(x)
+&amp;= d_1(x) + d_2(x)\cdot a_r(x)
+\end{aligned}
+\]</div>
+<p class="formula-caption">Formula 4. Relinearizzazione</p>
+<p>e ottenere nuovamente un ciphertext composto da due soli polinomi:</p>
+<div class="arithmatex">\[
+ct_{\text{relin}} = \left( c'_0(x), \; c'_1(x) \right)
+\]</div>
+<p>e quindi la decifratura torna ad avere la forma:</p>
+<div class="arithmatex">\[
+c'_0(x) + c'_1(x) \cdot s(x)
+\]</div>
+<p>Diamo anche qui il codice corrispondente:</p>
+<p><a id="snippet2"></a></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">Relinearizer</span><span class="p">:</span>
+
+    <span class="o">...</span>
+
+    <span class="k">def</span> <span class="nf">relinearize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d0</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">d1</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">d2</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+                    <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                    <span class="n">relinearization_key</span><span class="p">:</span> <span class="n">RelinearizationKey</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ciphertext</span><span class="p">:</span>
+        <span class="n">d2_times_b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">d2</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">relinearization_key</span><span class="o">.</span><span class="n">b</span><span class="p">)</span>
+        <span class="n">d2_times_a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">d2</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">relinearization_key</span><span class="o">.</span><span class="n">a</span><span class="p">)</span>
+
+        <span class="n">c0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">d0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">d2_times_b</span><span class="p">)</span>
+        <span class="n">c1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_polynomial_ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">d1</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">d2_times_a</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Ciphertext</span><span class="p">(</span><span class="n">c0</span><span class="o">=</span><span class="n">c0</span><span class="p">,</span> <span class="n">c1</span><span class="o">=</span><span class="n">c1</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">)</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 2. Classe <code>Relinearizer</code></p>
+<p>La relinearization ci ha quindi permesso di passare da tre a due componenti conservando, il valore rappresentato. Questo avviene,
+al netto del nuovo rumore introdotto da <span class="arithmatex">\(d_2(x)\cdot e_r(x)\)</span>, che rientra nel calderone di rumore tollerato e non sparisce magicamente.</p>
+<p>Quella appena mostrata è un <strong>toy model</strong> della relinearizzazione: serve a vedere dove finisce il termine <span class="arithmatex">\(s^2(x)\)</span>, non a replicare ogni dettaglio di CKKS. Nelle implementazioni reali si usano decomposizione gadget/RNS ed evaluation keys più articolate per contenere la crescita del rumore. Il modello giocattolo fa il suo lavoro, ma non va mandato da solo a gestire dati sensibili.</p>
+<h3 id="il-waltzer-della-moltiplicazione">Il Waltzer Della Moltiplicazione<a class="headerlink" href="#il-waltzer-della-moltiplicazione" title="Permanent link"> </a></h3>
+<p>Ora che sappiamo come rimettere in riga il ciphertext dopo una moltiplicazione, possiamo riprendere 
+l'esempio che avevamo lasciato in sospeso. Perché io lo so che non vedete l'ora. Partiamo nuovamente dai nostri due ciphertext:</p>
+<div class="arithmatex">\[
+\left( 1\,990 - 5x, \; 8 - 3x \right), \quad \left( 3\,006 - 9x, \; 2 + 7x \right)
+\]</div>
+<p>e calcoliamo, un pezzo alla volta, le tre componenti <span class="arithmatex">\(d_0(x)\)</span>, <span class="arithmatex">\(d_1(x)\)</span> e <span class="arithmatex">\(d_2(x)\)</span> prodotte dalla moltiplicazione.
+Questa volta utilizziamo però un modulo più grande, perché dopo la moltiplicazione la scala passerà da 
+<span class="arithmatex">\(\Delta=1\,000\)</span> a <span class="arithmatex">\(\Delta^2=1\,000\,000\)</span> e <span class="arithmatex">\(q=10\,007\)</span> non ci lascerebbe abbastanza spazio. Abbiamo quindi bisogno 
+della famosa <a href="/crittografia-sicurezza/like-saint-thomas-3/#una-dimensione-dopo-laltra"><strong>catena di moduli</strong></a>.
+Scegliamo i nostri fattori:</p>
+<div class="arithmatex">\[
+1\,003, \; 1\,009, \; 1\,013
+\]</div>
+<p>La catena sarà quindi:</p>
+<div class="arithmatex">\[
+q^{(2)} = 1\,025\,183\,351 \; \longrightarrow \; q^{(1)} = 1\,022\,117 \; \longrightarrow \; q^{(0)} = 1\,013
+\]</div>
+<p>Partiamo dal livello più alto della catena:</p>
+<div class="arithmatex">\[
+q^{(2)} = 1\,025\,183\,351
+\]</div>
+<p>e lavoriamo nell'anello:</p>
+<div class="arithmatex">\[
+R_{q^{(2)}} = \mathbb{Z}_{1\,025\,183\,351}[x]/(x^2+1)
+\]</div>
+<p>Qui adottiamo una convenzione d'ordine diversa da quella usata nell'esempio della 
+<a href="/crittografia-sicurezza/like-saint-thomas-3/#una-dimensione-dopo-laltra">parte 3</a>: <code>ModulusChain(1013, 1009, 1003)</code> conserva 
+il primo fattore a ogni rescaling e rimuove l'ultimo. Perciò facciamo il passaggio</p>
+<div class="arithmatex">\[
+1\,013 \cdot 1\,009 \cdot 1\,003 \longrightarrow 1\,013 \cdot 1\,009
+\]</div>
+<p>eliminando <span class="arithmatex">\(1\,003\)</span>, cioè passando da <span class="arithmatex">\(q^{(2)}\)</span> a <span class="arithmatex">\(q^{(1)}\)</span>. Da questo momento lavoriamo nell'anello <span class="arithmatex">\(R_{q^{(2)}}\)</span>, 
+quindi ripetiamo le due cifrature utilizzando il nuovo modulo e scala <span class="arithmatex">\(1\,000\)</span>. Con i parametri scelti otteniamo nuovamente:</p>
+<div class="arithmatex">\[
+ct_1=(1\,990-5x, \; 8-3x) \qquad ct_2=(3\,006-9x, \; 2+7x)
+\]</div>
+<p>I coefficienti coincidono con quelli dell'esempio precedente perché, in questo caso, la riduzione modulare nel nuovo 
+anello non ne modifica i rappresentanti centrati. A questo punto possiamo iniziare davvero a moltiplicare 
+i due ciphertext. Partiamo dalla prima componente:</p>
+<div class="arithmatex">\[
+d_0(x) = c_{0,m_1} (x) \cdot c_{0,m_2}(x)
+\]</div>
+<p>dove:</p>
+<div class="arithmatex">\[
+c_{0,m_1}(x) = 1\,990-5x, \quad c_{0,m_2}(x) = 3\,006-9x
+\]</div>
+<p>da cui</p>
+<div class="arithmatex">\[
+d_0(x) = (1\,990-5x) \cdot (3\,006-9x) = 5\,981\,895 - 32\,940x
+\]</div>
+<p>dove è stata applicata la riduzione nell'anello <span class="arithmatex">\(R_{q^{(2)}}\)</span>.</p>
+<p>Passiamo ora alla seconda componente:</p>
+<div class="arithmatex">\[
+d_1(x) = c_{0,m_1}(x) \cdot c_{1,m_2}(x) + c_{1,m_1}(x)\cdot c_{0,m_2}(x)
+\]</div>
+<p>dove</p>
+<div class="arithmatex">\[
+c_{1,m_1}(x) = 8 - 3x, \quad c_{1,m_2}(x) = 2 + 7x
+\]</div>
+<p>e, sviluppando conti e riduzioni, abbiamo</p>
+<div class="arithmatex">\[
+d_1(x) = 28\,036+4\,830x
+\]</div>
+<p>Infine calcoliamo la terza componente:</p>
+<div class="arithmatex">\[
+d_2(x) = c_{1,m_1}(x) \cdot c_{1,m_2}(x)
+\]</div>
+<p>e quindi</p>
+<div class="arithmatex">\[
+d_2(x) = 37+50x
+\]</div>
+<p>Abbiamo trovato le nostre tre componenti del ciphertext:</p>
+<div class="arithmatex">\[
+ct_{\text{mult}} = \left( 5\,981\,895-32\,940x,\; 28\,036+4\,830x,\; 37+50x \right)
+\]</div>
+<p>andiamo ad applicare quanto imparato sulla relinearizzazione. Costruiamo il polinomio scegliendo 
+in maniera casuale </p>
+<div class="arithmatex">\[
+a_r(x) = 3 + x \textit{ e } e_r(x) = 1
+\]</div>
+<p>Ricordando che la chiave segreta è <span class="arithmatex">\(s(x)=1+x\)</span>, calcoliamo la nostra <span class="arithmatex">\(b_r(x)\)</span> applicando le formule viste <a href="#relinearization-key">sopra</a>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+b_r(x) 
+&amp;= -a_r(x)\cdot s(x) + e_r(x) + s^2(x) \pmod{q^{(2)}} \\[6pt]
+&amp;= -(3+x)\cdot(1+x) + 1 + (1+x)^2 \pmod{q^{(2)}} \\[6pt]
+&amp;= -1-2x
+\end{aligned}
+\]</div>
+<p>e quindi otteniamo la nostra relinearization key:</p>
+<div class="arithmatex">\[
+rk = \left( -1-2x, \; 3+x \right)
+\]</div>
+<p>Applicando poi le <a href="#relinearization">formule di relinearizzazione</a> otteniamo:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+c'_0(x) 
+&amp;= d_0(x) + d_2(x) \cdot b_r(x) \\[6pt]
+&amp;= \left( 5\,981\,895 - 32\,940x \right) + \left( 37 + 50x \right) \cdot \left(-1 -2x \right) \\[6pt]
+&amp;= 5\,981\,958-33\,064x \\[12pt]
+c'_1(x) 
+&amp;= d_1(x) + d_2(x) \cdot a_r(x) \\[6pt]
+&amp;= \left( 28\,036 + 4\,830x \right) + \left(37 + 50x \right) \cdot \left(3 + x \right) \\[6pt]
+&amp;= 28\,097+5\,017x
+\end{aligned}
+\]</div>
+<p>Un ultimo sforzo. Dato che siamo fuori scala, dobbiamo fare il rescaling come imparato nella <a href="/crittografia-sicurezza/like-saint-thomas-3/#ridimensioniamoci">parte 3</a>.
+Procediamo eliminando il primo anello della catena, sarà il nostro <strong>capro sacrificale</strong> (Abramo scansati proprio).
+Quindi semplicemente andiamo a dividere le componenti <span class="arithmatex">\(c'_0(x)\)</span> e <span class="arithmatex">\(c'_1(x)\)</span> per <span class="arithmatex">\(1\,003\)</span>, che è la componente
+che ci permette il passaggio da <span class="arithmatex">\(q^{(2)}\)</span> a <span class="arithmatex">\(q^{(1)}\)</span>. Partiamo dalla prima componente:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+c''_0(x)
+&amp;= \operatorname{round} \left( \frac{c'_0(x)}{1\,003} \right) \\[16pt]
+&amp;= \operatorname{round} \left( \frac{5\,981\,958 - 33\,064x}{1\,003} \right) \\[12pt]
+&amp;= 5\,964 - 33x
+\end{aligned}
+\]</div>
+<p>e facciamo la stessa cosa con la seconda:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+c''_1(x)
+&amp;= \operatorname{round} \left( \frac{c'_1(x)}{1\,003} \right) \\[12pt]
+&amp;= \operatorname{round} \left( \frac{28\,097 + 5\,017x}{1\,003} \right) \\[12pt]
+&amp;= 28 + 5x
+\end{aligned}
+\]</div>
+<p>Il ciphertext, o meglio il risultato di un'operazione di moltiplicazione omomorfica, dopo il rescaling diventa quindi:</p>
+<div class="arithmatex">\[
+\left( 5\,964 - 33x, \; 28 + 5x \right)
+\]</div>
+<p>e contemporaneamente siamo scesi di un livello nella catena:</p>
+<div class="arithmatex">\[
+q^{(2)} \longrightarrow q^{(1)}
+\]</div>
+<p>mentre la scala passa da:</p>
+<div class="arithmatex">\[
+\Delta^2=1\,000\,000
+\]</div>
+<p>a:</p>
+<div class="arithmatex">\[
+\Delta'= \frac{1\,000\,000}{1\,003} \approx 997.008973
+\]</div>
+<p>che è tornata quindi molto vicina alla scala iniziale <span class="arithmatex">\(\Delta=1\,000\)</span>.</p>
+<p>Non ci rimane che verificare che tutta questa giostra abbia effettivamente funzionato.
+Utilizziamo quindi la chiave segreta per ottenere il risultato utilizzando la <a href="/crittografia-sicurezza/like-saint-thomas-4/#decifratura">tecnica di decifratura</a>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\bar{m}(x) &amp;= c''_0(x)+c''_1(x)\cdot s(x) \\[6pt]
+&amp;= (5\,964-33x) + (28+5x)\cdot(1+x) \\[6pt]
+&amp;= (5\,964-33x) + (23+33x) \\[6pt]
+&amp;= 5\,987
+\end{aligned}
+\]</div>
+<p>Ricordiamo però che il plaintext codificato rappresenta approssimativamente il valore reale secondo la relazione:</p>
+<div class="arithmatex">\[
+m(x) \approx v \cdot \Delta
+\]</div>
+<p>In questo articolo l'encoding è volutamente un <strong>toy encoding</strong> polinomiale di un solo valore scalare. 
+È utile per seguire scala, rumore e rescaling, ma nel CKKS le cose sono ben più complesse.</p>
+<p>Dopo il rescaling la scala associata al nostro ciphertext non è più <span class="arithmatex">\(\Delta=1\,000\)</span>, ma <span class="arithmatex">\(\Delta'=\frac{1\,000\,000}{1\,003} \approx 997.008973\)</span>.
+Il valore <span class="arithmatex">\(5\,987\)</span> ottenuto dalla decifratura è quindi ancora espresso nel dominio codificato. Per recuperare il valore 
+reale dobbiamo applicare il normale decoding:</p>
+<div class="arithmatex">\[
+v \approx \frac{\bar{m}(x)}{\Delta'}
+\]</div>
+<p>e nel nostro caso:</p>
+<div class="arithmatex">\[
+\frac{5\,987}{997.008973} \approx 6.004961
+\]</div>
+<p>E direi che <strong>torna tutto</strong>. L'operazione iniziale era <span class="arithmatex">\(2 \cdot 3 = 6\)</span>, abbiamo cifrato, moltiplicato, relinearizzato, rescalato e infine decodificato ottenendo <span class="arithmatex">\(6.004961\)</span>.</p>
+<p>Beh, possiamo <strong>volare</strong>. Ma rimaniamo con i piedi per terra e limitiamoci a vedere il codice.</p>
+<p><a id="snippet3"></a></p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span> <span class="nc">Evaluator</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degree</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">modulus_chain</span><span class="p">:</span> <span class="n">ModulusChain</span><span class="p">,</span> <span class="n">relinearization_key</span><span class="p">:</span> <span class="n">RelinearizationKey</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_degree</span> <span class="o">=</span> <span class="n">degree</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_modulus_chain</span> <span class="o">=</span> <span class="n">modulus_chain</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_relinearization_key</span> <span class="o">=</span> <span class="n">relinearization_key</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rescaler</span> <span class="o">=</span> <span class="n">Rescaler</span><span class="p">(</span><span class="n">modulus_chain</span><span class="o">=</span><span class="n">modulus_chain</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ciphertext</span><span class="p">:</span>
+        <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align_levels</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="p">)</span>
+        <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align_scales</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="p">)</span>
+
+        <span class="n">ring</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ring_at</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
+        <span class="n">c0</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">c0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">c0</span><span class="p">)</span>
+        <span class="n">c1</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">c1</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Ciphertext</span><span class="p">(</span><span class="n">c0</span><span class="o">=</span><span class="n">c0</span><span class="p">,</span> <span class="n">c1</span><span class="o">=</span><span class="n">c1</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">multiply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ciphertext</span><span class="p">:</span>
+        <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align_levels</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="p">)</span>
+
+        <span class="n">ring</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ring_at</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
+        <span class="n">d0</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">c0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">c0</span><span class="p">)</span>
+        <span class="n">d1_left</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">c0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">c1</span><span class="p">)</span>
+        <span class="n">d1_right</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">c0</span><span class="p">)</span>
+        <span class="n">d1</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">d1_left</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">d1_right</span><span class="p">)</span>
+        <span class="n">d2</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">c1</span><span class="p">)</span>
+
+        <span class="n">relinearizer</span> <span class="o">=</span> <span class="n">Relinearizer</span><span class="p">(</span><span class="n">polynomial_ring</span><span class="o">=</span><span class="n">ring</span><span class="p">)</span>
+        <span class="n">relinearized</span> <span class="o">=</span> <span class="n">relinearizer</span><span class="o">.</span><span class="n">relinearize</span><span class="p">(</span><span class="n">d0</span><span class="o">=</span><span class="n">d0</span><span class="p">,</span> <span class="n">d1</span><span class="o">=</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="o">=</span><span class="n">d2</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">scale</span> <span class="o">*</span> <span class="n">second</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span>
+                                                <span class="n">level</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">level</span><span class="p">,</span> <span class="n">relinearization_key</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_relinearization_key</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rescale</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">=</span><span class="n">relinearized</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">_align_levels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Ciphertext</span><span class="p">,</span> <span class="n">Ciphertext</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">first</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">index</span> <span class="o">==</span> <span class="n">second</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span>
+
+        <span class="k">if</span> <span class="n">first</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">index</span> <span class="o">&lt;</span> <span class="n">second</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mod_switch_to</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">=</span><span class="n">first</span><span class="p">,</span> <span class="n">target_level</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mod_switch_to</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">=</span><span class="n">second</span><span class="p">,</span> <span class="n">target_level</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span>
+
+    <span class="k">def</span> <span class="nf">_align_scales</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">,</span>
+                      <span class="n">second</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Ciphertext</span><span class="p">,</span> <span class="n">Ciphertext</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">first</span><span class="o">.</span><span class="n">scale</span> <span class="o">==</span> <span class="n">second</span><span class="o">.</span><span class="n">scale</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span>
+
+        <span class="k">if</span> <span class="n">first</span><span class="o">.</span><span class="n">scale</span> <span class="o">&lt;</span> <span class="n">second</span><span class="o">.</span><span class="n">scale</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale_to</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">=</span><span class="n">first</span><span class="p">,</span> <span class="n">target_scale</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">scale</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale_to</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">=</span><span class="n">second</span><span class="p">,</span> <span class="n">target_scale</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">scale</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span>
+
+    <span class="k">def</span> <span class="nf">_scale_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">,</span>
+                  <span class="n">target_scale</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ciphertext</span><span class="p">:</span>
+        <span class="n">factor</span> <span class="o">=</span> <span class="n">target_scale</span> <span class="o">/</span> <span class="n">ciphertext</span><span class="o">.</span><span class="n">scale</span>
+        <span class="n">plaintext</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ring_at</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">level</span><span class="p">)</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="n">factor</span><span class="p">])</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_multiply_plain</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">=</span><span class="n">ciphertext</span><span class="p">,</span> <span class="n">plaintext</span><span class="o">=</span><span class="n">plaintext</span><span class="p">,</span>
+                                    <span class="n">plaintext_scale</span><span class="o">=</span><span class="n">factor</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">_mod_switch_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">:</span> <span class="n">Ciphertext</span><span class="p">,</span> <span class="n">target_level</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ciphertext</span><span class="p">:</span>
+        <span class="n">ring</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ring_at</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">target_level</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Ciphertext</span><span class="p">(</span><span class="n">c0</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">c0</span><span class="p">),</span> <span class="n">c1</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">c1</span><span class="p">),</span>
+                          <span class="n">scale</span><span class="o">=</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">target_level</span><span class="p">)</span>
+
+    <span class="o">...</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 3. Classe <code>Evaluator</code></p>
+<p><a id="snippet4"></a></p>
+<div class="highlight"><pre><span></span><code><span class="n">n</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">scale</span> <span class="o">=</span> <span class="mi">1_000</span>
+
+<span class="n">modulus_chain</span> <span class="o">=</span> <span class="n">ModulusChain</span><span class="p">(</span><span class="mi">1_013</span><span class="p">,</span> <span class="mi">1_009</span><span class="p">,</span> <span class="mi">1_003</span><span class="p">)</span>
+<span class="n">level</span> <span class="o">=</span> <span class="n">modulus_chain</span><span class="o">.</span><span class="n">initial_level</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">modulus_chain</span><span class="o">.</span><span class="n">modulus_at</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+
+<span class="n">ring</span> <span class="o">=</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">modulus</span><span class="o">=</span><span class="n">q</span><span class="p">)</span>
+<span class="n">secret_key</span> <span class="o">=</span> <span class="n">SecretKey</span><span class="p">(</span><span class="n">polynomial</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="n">relinearization_key</span> <span class="o">=</span> <span class="n">RelinearizationKey</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">polynomial_ring</span><span class="o">=</span><span class="n">ring</span><span class="p">,</span> <span class="n">secret_key</span><span class="o">=</span><span class="n">secret_key</span><span class="p">,</span> 
+                                                  <span class="n">a</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">e</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">]))</span>
+<span class="n">encryptor</span> <span class="o">=</span> <span class="n">Encryptor</span><span class="p">(</span><span class="n">polynomial_ring</span><span class="o">=</span><span class="n">ring</span><span class="p">)</span>
+
+<span class="o">...</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Modulus chain:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">modulus</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">modulus_chain</span><span class="o">.</span><span class="n">moduli</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  level </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">: q = </span><span class="si">{</span><span class="n">modulus</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="c1"># q = 1025183351 -&gt; 1022117 -&gt; 1013</span>
+
+<span class="n">value_1</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span class="n">plaintext_1</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="n">value_1</span><span class="p">])</span>
+<span class="n">raw_ciphertext_1</span> <span class="o">=</span> <span class="n">encryptor</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">plaintext</span><span class="o">=</span><span class="n">plaintext_1</span><span class="p">,</span> <span class="n">public_key</span><span class="o">=</span><span class="n">public_key</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]),</span>
+                                      <span class="n">e0</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">e1</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">]))</span>
+<span class="n">ciphertext_1</span> <span class="o">=</span> <span class="n">Ciphertext</span><span class="p">(</span><span class="n">c0</span><span class="o">=</span><span class="n">raw_ciphertext_1</span><span class="o">.</span><span class="n">c0</span><span class="p">,</span> <span class="n">c1</span><span class="o">=</span><span class="n">raw_ciphertext_1</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span>
+                           <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c0 ="</span><span class="p">,</span> <span class="n">ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ciphertext_1</span><span class="o">.</span><span class="n">c0</span><span class="p">))</span> <span class="c1"># c0 = 1025183346x + 1990</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c1 ="</span><span class="p">,</span> <span class="n">ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ciphertext_1</span><span class="o">.</span><span class="n">c1</span><span class="p">))</span> <span class="c1"># c1 = 1025183348x + 8</span>
+
+<span class="n">value_2</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span class="n">plaintext_2</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="n">value_2</span><span class="p">])</span>
+<span class="n">raw_ciphertext_2</span> <span class="o">=</span> <span class="n">encryptor</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">plaintext</span><span class="o">=</span><span class="n">plaintext_2</span><span class="p">,</span> <span class="n">public_key</span><span class="o">=</span><span class="n">public_key</span><span class="p">,</span> <span class="n">u</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span>
+                                      <span class="n">e0</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="mi">1</span><span class="p">]),</span> <span class="n">e1</span><span class="o">=</span><span class="n">ring</span><span class="o">.</span><span class="n">create</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+<span class="n">ciphertext_2</span> <span class="o">=</span> <span class="n">Ciphertext</span><span class="p">(</span><span class="n">c0</span><span class="o">=</span><span class="n">raw_ciphertext_2</span><span class="o">.</span><span class="n">c0</span><span class="p">,</span> <span class="n">c1</span><span class="o">=</span><span class="n">raw_ciphertext_2</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span>
+                           <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c0 ="</span><span class="p">,</span> <span class="n">ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ciphertext_2</span><span class="o">.</span><span class="n">c0</span><span class="p">))</span> <span class="c1"># c0 = 1025183342x + 3006</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c1 ="</span><span class="p">,</span> <span class="n">ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ciphertext_2</span><span class="o">.</span><span class="n">c1</span><span class="p">))</span> <span class="c1"># c1 = 7x + 2</span>
+
+<span class="n">evaluator</span> <span class="o">=</span> <span class="n">Evaluator</span><span class="p">(</span><span class="n">degree</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">modulus_chain</span><span class="o">=</span><span class="n">modulus_chain</span><span class="p">,</span> 
+                      <span class="n">relinearization_key</span><span class="o">=</span><span class="n">relinearization_key</span><span class="p">)</span>
+<span class="n">sum_ciphertext</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">ciphertext_1</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">ciphertext_2</span><span class="p">)</span>
+<span class="n">mult_ciphertext</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="n">ciphertext_1</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="n">ciphertext_2</span><span class="p">)</span>
+
+<span class="o">...</span>
+
+<span class="n">sum_value</span> <span class="o">=</span> <span class="n">sum_encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">polynomial</span><span class="o">=</span><span class="n">sum_plaintext</span><span class="p">,</span> <span class="n">expected_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">mult_value</span> <span class="o">=</span> <span class="n">mult_encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">polynomial</span><span class="o">=</span><span class="n">mult_plaintext</span><span class="p">,</span> <span class="n">expected_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="c1"># Sum</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c0 ="</span><span class="p">,</span> <span class="n">sum_ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">sum_ciphertext</span><span class="o">.</span><span class="n">c0</span><span class="p">))</span> <span class="c1"># c0 = 1025183337x + 4996</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c1 ="</span><span class="p">,</span> <span class="n">sum_ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">sum_ciphertext</span><span class="o">.</span><span class="n">c1</span><span class="p">))</span> <span class="c1"># c1 = 4x + 10</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"value ="</span><span class="p">,</span> <span class="n">sum_value</span><span class="p">)</span> <span class="c1"># value = 5.002</span>
+
+<span class="c1"># Mult</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c0 ="</span><span class="p">,</span> <span class="n">mult_ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mult_ciphertext</span><span class="o">.</span><span class="n">c0</span><span class="p">))</span> <span class="c1"># c0 = 1022084x + 5964</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c1 ="</span><span class="p">,</span> <span class="n">mult_ring</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mult_ciphertext</span><span class="o">.</span><span class="n">c1</span><span class="p">))</span> <span class="c1"># c1 = 5x + 28</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"scale ="</span><span class="p">,</span> <span class="n">mult_ciphertext</span><span class="o">.</span><span class="n">scale</span><span class="p">)</span> <span class="c1"># scale = 997.0089730807578</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"value ="</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mult_value</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="c1"># value = 6.004961</span>
+</code></pre></div>
+<p class="code-snippet">Snippet 4. Codice Di Esecuzione</p>
+<p>È doveroso quindi ribadire un concetto che abbiamo già incontrato nella <a href="/crittografia-sicurezza/like-saint-thomas-3/">parte 3</a>.
+Con la somma non era successo nulla di particolarmente grave, il ciphertext era rimasto allo stesso livello della catena. 
+Con la moltiplicazione, invece, dopo relinearization e rescaling siamo passati da:</p>
+<div class="arithmatex">\[
+q^{(2)} \longrightarrow q^{(1)}
+\]</div>
+<p>Questo significa che abbiamo <strong>consumato</strong> un livello della modulus chain. Se prendessimo il risultato ottenuto e 
+lo moltiplicassimo di nuovo per un altro ciphertext compatibile, dopo un nuovo rescaling <strong>scenderemmo</strong> ancora:</p>
+<div class="arithmatex">\[
+q^{(1)} \longrightarrow q^{(0)}
+\]</div>
+<p>E una volta esauriti i livelli disponibili, non possiamo continuare a moltiplicare. 
+La catena di moduli non è quindi un semplice <strong>dettaglio</strong> messo lì a cazzo, ma deve essere <strong>gestito</strong>.
+È proprio da qui che nasce l'idea di <strong>profondità moltiplicativa</strong>, cioè quante moltiplicazioni consecutive 
+possiamo <strong>permetterci</strong> prima di rimanere senza livelli utili. Il che implica che i parametri del 
+sistema, <strong>quanti</strong> moduli e <strong>valori</strong> dei moduli, devono essere scelti in maniera sensata in base ai calcoli che 
+vogliamo eseguire. Va da sé che anche qui c'è un trick, ma è ancora presto, per cui per oggi ci accontentiamo.</p>
+<h3 id="guidare-le-danze">Guidare Le Danze<a class="headerlink" href="#guidare-le-danze" title="Permanent link"> </a></h3>
+<p>Avevo concluso l'articolo e, rileggendolo, mi sono accorto che le <strong>condizioni di compatibilità</strong> delle operazioni non sono poi così chiare. Per cui 
+ho deciso di aggiungere un paragrafo apposito. Finora abbiamo parlato di somma, moltiplicazione, rescaling e livelli quasi come se 
+bastasse prendere due ciphertext e lanciarli dentro un'operazione. In realtà non funziona proprio così. Prima di combinare due 
+ciphertext dobbiamo sapere a quale livello della modulus chain si trovano e con quale scala stanno rappresentando i valori.
+Livello e scala non sono la stessa cosa:</p>
+<ul>
+<li>Il livello ci dice in <em>quale anello stiamo lavorando</em>, quindi quale modulo è attualmente associato al ciphertext:</li>
+</ul>
+<div class="arithmatex">\[
+R_{q^{(i)}} = \mathbb{Z}_{q^{(i)}}[x]/(x^N+1)
+\]</div>
+<ul>
+<li>La scala ci dice con <em>quale fattore stiamo rappresentando</em> il valore reale all'interno del plaintext:</li>
+</ul>
+<div class="arithmatex">\[
+m(x) \approx v \cdot \Delta
+\]</div>
+<p>Due ciphertext possono quindi trovarsi allo stesso livello ma avere scale diverse, oppure avere scale compatibili 
+pur trovandosi a livelli differenti. Andiamo a vedere meglio con degli esempi come affrontare le varie situazioni.</p>
+<h4 id="somma-stessa-scala-livello-diverso">Somma: Stessa Scala, Livello Diverso<a class="headerlink" href="#somma-stessa-scala-livello-diverso" title="Permanent link"> </a></h4>
+<p>Partiamo dalla nostra modulus chain:</p>
+<div class="arithmatex">\[
+q^{(2)} = 1\,025\,183\,351
+\longrightarrow
+q^{(1)} = 1\,022\,117
+\longrightarrow
+q^{(0)} = 1\,013
+\]</div>
+<p>Supponiamo ora di avere due ciphertext con la <strong>stessa scala</strong>:</p>
+<div class="arithmatex">\[
+\Delta_1=\Delta_2=1\,000
+\]</div>
+<p>ma a <strong>livelli differenti</strong>. Prendiamo come primo ciphertext quello che rappresentava il valore</p>
+<div class="arithmatex">\[
+2 \longrightarrow ct_1= (1\,990-5x, \; 8-3x)
+\]</div>
+<p>al livello <span class="arithmatex">\(q^{(2)}\)</span>. Il secondo ciphertext invece</p>
+<div class="arithmatex">\[
+3 \longrightarrow ct_2= (3\,006-9x, \; 2+7x)
+\]</div>
+<p>al livello <span class="arithmatex">\(q^{(1)}\)</span>. Non possiamo ancora sommarli perché appartengono a due anelli diversi. 
+Dobbiamo portare <span class="arithmatex">\(ct_1\)</span> allo stesso livello di <span class="arithmatex">\(ct_2\)</span> tramite modulus switching. Scendiamo nella modulus chain eliminando il fattore <span class="arithmatex">\(1\,003\)</span>:</p>
+<div class="arithmatex">\[
+\frac{q^{(2)}}{1\,003} = 1\,022\,117 = q^{(1)}
+\]</div>
+<p>In questo esempio le componenti restano scritti uguali perché sono già nel range 
+del nuovo modulo. Questo ovviamente non è sempre vero e il modulus switching riduce le componenti 
+del ciphertext. A differenza del rescaling, qui non stiamo dividendo per un fattore per riportare 
+la scala sotto controllo. Dopo il modulus switching otteniamo:</p>
+<div class="arithmatex">\[
+ct'_1=(1\,990-5x, \; 8-3x) \in R_{q^{(1)}}
+\]</div>
+<p>con scala ancora <span class="arithmatex">\(\Delta_1=1\,000\)</span>. A questo punto entrambi i ciphertext si trovano nello 
+stesso anello e hanno la stessa scala e possono quindi essere sommati senza problemi come in <a href="#la-danza-della-somma">precedenza</a>.</p>
+<h4 id="somma-stesso-livello-scala-diversa">Somma: Stesso Livello, Scala Diversa<a class="headerlink" href="#somma-stesso-livello-scala-diversa" title="Permanent link"> </a></h4>
+<p>Supponiamo ora che entrambi i ciphertext <span class="arithmatex">\(ct_1, ct_2\)</span> si trovino allo stesso livello <span class="arithmatex">\(R_{q^{(1)}}\)</span> della 
+modulus chain ma con scale diverse. Prendiamo nuovamente i valori:</p>
+<div class="arithmatex">\[
+2 \longrightarrow ct_1=(1\,990-5x, \; 8-3x) \; \text{ con } \; \Delta_1=1\,000
+\\[6pt]
+3 \longrightarrow ct_2=(1\,506-9x, \; 2+7x) \; \text{ con } \; \Delta_2=500
+\]</div>
+<p>Anche se entrambi appartengono allo stesso anello, non possiamo sommarli direttamente 
+perché le due rappresentazioni utilizzano scale diverse. Per portare <span class="arithmatex">\(ct_2\)</span> alla stessa scala di <span class="arithmatex">\(ct_1\)</span> 
+dobbiamo moltiplicarne la scala per </p>
+<div class="arithmatex">\[ 
+\frac{\Delta_1}{\Delta_2} = \frac{1\,000}{500} = 2 
+\]</div>
+<p>ma senza modificare il valore cifrato. Possiamo farlo moltiplicando <span class="arithmatex">\(ct_2\)</span> per un 
+plaintext che rappresenta il valore <span class="arithmatex">\(1\)</span> con scala <span class="arithmatex">\(2\)</span>:</p>
+<div class="arithmatex">\[
+m(x)\approx v\cdot\Delta \longrightarrow 1\cdot2=2
+\]</div>
+<p>e quindi il plaintext:</p>
+<div class="arithmatex">\[
+pt_{\text{align}}=2
+\]</div>
+<p>A questo punto possiamo moltiplicare direttamente il ciphertext per questo plaintext</p>
+<div class="arithmatex">\[
+ct_2\cdot pt_{\text{align}}
+\]</div>
+<p>ottenendo:</p>
+<div class="arithmatex">\[
+(3\,012-18x, \; 4+14x)
+\]</div>
+<p>La sua scala quindi diventa <span class="arithmatex">\(\Delta_2'=1\,000\)</span>, allineata a quella di <span class="arithmatex">\(ct_1\)</span> mentre il valore rappresentato rimane invariato, 
+perché stiamo moltiplicando per un plaintext che rappresenta il valore <span class="arithmatex">\(1\)</span>. A questo punto possiamo finalmente 
+sommare i due ciphertext senza problemi.</p>
+<h4 id="moltiplicazione-stessa-scala-livello-diverso">Moltiplicazione: Stessa Scala, Livello Diverso<a class="headerlink" href="#moltiplicazione-stessa-scala-livello-diverso" title="Permanent link"> </a></h4>
+<p>Supponiamo ora di avere due ciphertext con la stessa scala:</p>
+<div class="arithmatex">\[
+\Delta_1=\Delta_2=1\,000
+\]</div>
+<p>ma a livelli differenti della modulus chain:</p>
+<div class="arithmatex">\[
+ct_1=(1\,990-5x,\;8-3x) \in R_{q^{(2)}}
+\\[6pt]
+ct_2=(3\,006-9x,\;2+7x) \in R_{q^{(1)}}
+\]</div>
+<p>Anche in questo caso il problema non è la scala, ma il fatto che i due ciphertext appartengono a due anelli differenti. 
+Prima di moltiplicarli dobbiamo quindi portarli allo stesso livello. Come abbiamo fatto nel <a href="#somma-stessa-scala-livello-diverso">caso della somma</a>, 
+applichiamo il modulus switching a <span class="arithmatex">\(ct_1\)</span> passando da <span class="arithmatex">\(R_{q^{(2)}}\)</span> a <span class="arithmatex">\(R_{q^{(1)}}\)</span> eliminando il 
+fattore <span class="arithmatex">\(1\,003\)</span> dalla modulus chain e lasciando la <strong>scala invariata</strong>. 
+A questo punto entrambi i ciphertext si trovano nello stesso anello e possono essere moltiplicati 
+"senza problemi". Tra virgolette perché dopo aver moltiplicato dobbiamo fare il rescaling come visto <a href="#il-waltzer-della-moltiplicazione">qui</a>.</p>
+<p>In questo esempio i valori numerici <em>hanno scopo puramente illustrativo</em>. Infatti i più oculati tra voi avranno notato che 
+siamo scesi di un livello e ora siamo in <span class="arithmatex">\(q^{(1)}=1\,022\,117\)</span> ed è giusto, ma ragioniamo su quello che è il plaintext codificato. Abbiamo
+<span class="arithmatex">\(m_1(x)=2\,000\)</span> e <span class="arithmatex">\(m_2(x)=3\,000\)</span> e quindi il prodotto è <span class="arithmatex">\(6\,000\,000\)</span> che sta tranquillamente in <span class="arithmatex">\(q^{(2)}\)</span>, ma sborda in <span class="arithmatex">\(q^{(1)}\)</span>. Sbordando,
+l'operazione di modulo <span class="arithmatex">\(R_{q^{(1)}}\)</span> ci restituisce un risultato che non rappresenta più il prodotto dei due plaintext. E questo ci insegna una cosa più volte 
+ripetuta. <em>Scegliere oculatamente la modulus chain.</em></p>
+<h4 id="moltiplicazione-stesso-livello-scala-diversa">Moltiplicazione: Stesso Livello, Scala Diversa<a class="headerlink" href="#moltiplicazione-stesso-livello-scala-diversa" title="Permanent link"> </a></h4>
+<p>Supponiamo ora che i due ciphertext si trovino già nello stesso livello <span class="arithmatex">\(R_{q^{(1)}}\)</span> della modulus 
+chain ma con scale diverse:</p>
+<div class="arithmatex">\[
+ct_1=(1\,990-5x,\;8-3x) \; \text{ con } \; \Delta_1=1\,000 \\[6pt]
+ct_2=(1\,506-9x,\;2+7x) \; \text{ con } \; \Delta_2=500
+\]</div>
+<p>A differenza della somma, qui non dobbiamo allineare le scale prima di procedere. 
+La moltiplicazione produce infatti naturalmente una nuova scala pari al prodotto delle due scale di partenza:</p>
+<div class="arithmatex">\[
+\Delta_1 \cdot \Delta_2 = 1\,000 \cdot 500 = 500\,000
+\]</div>
+<p>Possiamo quindi moltiplicare direttamente i due ciphertext ottenendo le tre componenti 
+<span class="arithmatex">\(d_0(x)\)</span>, <span class="arithmatex">\(d_1(x)\)</span> e <span class="arithmatex">\(d_2(x)\)</span> ed eseguendo tutti
+i <strong>crismi</strong> visti <a href="#il-waltzer-della-moltiplicazione">prima</a>. È doveroso far notare che qui abbiamo lo stesso problema visto in precedenza, per cui
+non smetterò mai di dirlo. <em>Scegliete attentamente la modulus chain!</em></p>
+<h3 id="conclusioni">Conclusioni<a class="headerlink" href="#conclusioni" title="Permanent link"> </a></h3>
+<p>Sì, lo so, è un viaggio lungo. Sono già cinque articoli. Ma che volete che faccia, c'è tanto da dire.
+E penso che sul CKKS ne avrò ancora per due articoli, quindi mettiamoci l'anima in pace.
+Se proprio non potete aspettare, potete sempre dare un'occhiata al codice <a href="https://github.com/lucadivit/LikeSaintThomas/tree/main/part_5"><strong>GitHub</strong></a>.</p>
+<p>Alla Prossima.</p>
+            </div>
+        </section>
+
+        <aside class="article-support" aria-label="Supporta il blog su Buy Me a Coffee">
+            <a class="article-support-link" href="https://buymeacoffee.com/lucadivit" target="_blank" rel="noopener noreferrer" aria-label="Supporta il blog su Buy Me a Coffee (si apre in una nuova scheda)">
+                <picture class="article-support-picture">
+                    <source srcset="https://www.lucadivita.it/images/logo/bmc-full-logo-dark.svg" media="(prefers-color-scheme: dark)">
+                    <img class="article-support-image" src="https://www.lucadivita.it/images/logo/bmc-full-logo-light.svg" alt="" width="4169" height="913" loading="lazy" decoding="async">
+                </picture>
+            </a>
+        </aside>
+
+        <section class="article-extras">
+            <aside class="article-extra-related" id="related-posts">
+                <h3>Consigliati</h3>
+                <ol class="article-related-list">
+                    <li><a href="https://www.lucadivita.it/teoria-matematica/qui-crescono-solo-polinomi/" rel="noopener noreferrer" target="_blank">Qui Crescono Solo Polinomi</a></li>
+                    <li><a href="https://www.lucadivita.it/crittografia-sicurezza/share-your-secrets-with-shamir/" rel="noopener noreferrer" target="_blank">Condividi I Tuoi Segreti Con Shamir</a></li>
+                    <li><a href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-1/" rel="noopener noreferrer" target="_blank">Come San Tommaso - 1</a></li>
+                    <li><a href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-2/" rel="noopener noreferrer" target="_blank">Come San Tommaso - 2</a></li>
+                    <li><a href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-3/" rel="noopener noreferrer" target="_blank">Come San Tommaso - 3</a></li>
+                    <li><a href="https://www.lucadivita.it/crittografia-sicurezza/like-saint-thomas-4/" rel="noopener noreferrer" target="_blank">Come San Tommaso - 4</a></li>
+                </ol>
+            </aside>
+
+            <section class="article-extra-references" id="references">
+                <h3>Riferimenti</h3>
+                <ol class="article-reference-list">
+                    <li>
+                        <a href="/crittografia-sicurezza/like-saint-thomas-4/">/crittografia-sicurezza/like-saint-thomas-4/</a>
+                    </li>
+                    <li>
+                        <a href="/crittografia-sicurezza/like-saint-thomas-4/#mbare-san-pietro">/crittografia-sicurezza/like-saint-thomas-4/#mbare-san-pietro</a>
+                    </li>
+                    <li>
+                        <a href="/crittografia-sicurezza/like-saint-thomas-3/">/crittografia-sicurezza/like-saint-thomas-3/</a>
+                    </li>
+                    <li>
+                        <a href="/crittografia-sicurezza/like-saint-thomas-3/#le-dimensioni-contano">/crittografia-sicurezza/like-saint-thomas-3/#le-dimensioni-contano</a>
+                    </li>
+                    <li>
+                        <a href="/crittografia-sicurezza/like-saint-thomas-4/#una-scala-per-il-paradiso">/crittografia-sicurezza/like-saint-thomas-4/#una-scala-per-il-paradiso</a>
+                    </li>
+                    <li>
+                        <a href="/crittografia-sicurezza/like-saint-thomas-3/#una-dimensione-dopo-laltra">/crittografia-sicurezza/like-saint-thomas-3/#una-dimensione-dopo-laltra</a>
+                    </li>
+                    <li>
+                        <a href="/crittografia-sicurezza/like-saint-thomas-3/#ridimensioniamoci">/crittografia-sicurezza/like-saint-thomas-3/#ridimensioniamoci</a>
+                    </li>
+                    <li>
+                        <a href="/crittografia-sicurezza/like-saint-thomas-4/#decifratura">/crittografia-sicurezza/like-saint-thomas-4/#decifratura</a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/lucadivit/LikeSaintThomas/tree/main/part_5" rel="noopener noreferrer" target="_blank">https://github.com/lucadivit/LikeSaintThomas/tree/main/part_5</a>
+                    </li>
+                    <li>
+                        Homomorphic Encryption for Data Science (HE4DS)
+                    </li>
+                    <li>
+                        <a href="https://ckks.org/" rel="noopener noreferrer" target="_blank">https://ckks.org/</a>
+                    </li>
+                </ol>
+            </section>
+        </section>
+
+        <footer class="article-tags">
+            <p><strong>Tags</strong></p>
+            <ul class="article-tags-list">
+                <li><a href="https://www.lucadivita.it/tag/crittografia.html">crittografia</a></li>
+                <li><a href="https://www.lucadivita.it/tag/sicurezza.html">sicurezza</a></li>
+                <li><a href="https://www.lucadivita.it/tag/anelli.html">anelli</a></li>
+                <li><a href="https://www.lucadivita.it/tag/aritmetica_modulare.html">aritmetica_modulare</a></li>
+                <li><a href="https://www.lucadivita.it/tag/omomorfismo.html">omomorfismo</a></li>
+                <li><a href="https://www.lucadivita.it/tag/crittografia_omomorfica.html">crittografia_omomorfica</a></li>
+                <li><a href="https://www.lucadivita.it/tag/ckks.html">ckks</a></li>
+            </ul>
+        </footer>
+
+        <section class="article-feedback" aria-label="Feedback and corrections">
+            <p><small>Refusi o correzioni? <a href="https://www.lucadivita.it/pages/contatti/">Scrivimi</a>.</small></p>
+        </section>
+    </div>
+
+</article>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"><div class="reading-progress__bar"></div></div>
+</main>
+
+<script defer src="https://www.lucadivita.it/theme/site.js"></script>
+
+<script defer src="https://www.lucadivita.it/theme/umami-events.js"></script>
+
+<script type="module" defer src="https://www.lucadivita.it/theme/vendor/instant.page/instantpage.js"></script>
+
+
+<script defer src="https://www.lucadivita.it/theme/collapsible-sections.js"></script>
+<script defer src="https://www.lucadivita.it/theme/reading-progress.js"></script>
+</body>
+</html>
